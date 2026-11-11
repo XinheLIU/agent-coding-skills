@@ -2,6 +2,11 @@
 name: acs-brainstorm
 description: Turn an ambiguous idea into a Jobs-to-be-Done brief through Socratic dialogue. Use when the user shares a vague idea, asks "what should I build", wants to explore a concept, or needs requirements discovery.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:50+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Brainstorm

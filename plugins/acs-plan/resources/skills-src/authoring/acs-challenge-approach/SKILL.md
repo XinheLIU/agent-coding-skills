@@ -1,6 +1,11 @@
 ---
 name: acs-challenge-approach
 description: Use when a user-owned decision blocks an idea, plan, design, triage brief, or decision ticket.
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:52+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Challenge Approach

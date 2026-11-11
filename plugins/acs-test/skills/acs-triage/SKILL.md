@@ -1,6 +1,11 @@
 ---
 name: acs-triage
 description: Use when incoming issues or external pull requests need classification, missing-information follow-up, or agent-readiness assessment.
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:40:04+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Triage

@@ -7,8 +7,9 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -35,6 +36,50 @@ PLUGIN_DESCRIPTIONS = {
 }
 LINK = re.compile(r"(!?\[[^\]]*\])\(([^)]+)\)")
 FENCE = re.compile(r"(^```[^\n]*\n.*?^```[ \t]*$)", re.MULTILINE | re.DOTALL)
+
+
+def get_provenance_metadata() -> dict[str, str]:
+    """Get current commit hash and timestamp for provenance injection."""
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+    except subprocess.CalledProcessError:
+        commit = "unknown"
+
+    timestamp = datetime.now().astimezone().replace(microsecond=0).isoformat()
+    return {"commit": commit, "timestamp": timestamp}
+
+
+def inject_provenance(content: str, is_markdown: bool = True) -> str:
+    """Inject provenance metadata at the start of a file."""
+    metadata = get_provenance_metadata()
+
+    if is_markdown:
+        # Check if file already has YAML frontmatter
+        if content.startswith("---\n"):
+            # Find end of existing frontmatter
+            end_match = re.search(r"\n---\n", content[4:])
+            if end_match:
+                # Insert provenance into existing frontmatter before closing ---
+                insert_pos = end_match.start() + 5  # +4 for initial skip, +1 for the newline before ---
+                provenance = f"derived: true\ngenerator: scripts/build-plugins.py\nsource_commit: {metadata['commit']}\ngenerated_at: {metadata['timestamp']}\nauthority: \"Code-first. If this conflicts with system/, regenerate from system/.\"\n"
+                return content[:insert_pos] + provenance + content[insert_pos:]
+
+        # No frontmatter, add it
+        provenance = f"""---
+derived: true
+generator: scripts/build-plugins.py
+source_commit: {metadata['commit']}
+generated_at: {metadata['timestamp']}
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
+---
+
+"""
+        return provenance + content
+
+    # For non-markdown files (JSON, etc.), add as comment if possible
+    return content
 
 
 def local_reference(raw: str) -> tuple[str, str] | None:
@@ -199,7 +244,10 @@ class Materializer:
             index += 1
             # Inserted links are relative to the canonical paragraph's source.
             text = self.rewrite(source, destination, source.read_text())
-            destination.write_text(self.shared_semantics(source, destination, text))
+            final_text = self.shared_semantics(source, destination, text)
+            # Inject provenance metadata into generated markdown files
+            final_text = inject_provenance(final_text, is_markdown=True)
+            destination.write_text(final_text)
 
 
 def build_standalone_skill(suite: Path, output: Path, source: Path) -> None:

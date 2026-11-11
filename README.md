@@ -1,6 +1,6 @@
 # Agent Coding System
 
-Last updated: 2026-10-23
+Last updated: 2026-11-11
 
 Inspired by the [AI-native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) from Anthropic.
 

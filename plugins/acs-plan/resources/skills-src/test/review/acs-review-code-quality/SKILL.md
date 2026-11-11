@@ -1,6 +1,11 @@
 ---
 name: acs-review-code-quality
 description: Use when code or a PR needs production-readiness review, spec or standards checks, or investigation of open architecture findings.
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:52+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 Last updated: 2026-10-23

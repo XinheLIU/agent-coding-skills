@@ -2,6 +2,11 @@
 name: acs-ideate-product
 description: Route a product effort to the right next step. Use when the user has an idea, feature request, existing codebase, request for user stories from code, existing-product improvement, or stalled discovery effort and it is not obvious which question is still open.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:50+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Ideate Product

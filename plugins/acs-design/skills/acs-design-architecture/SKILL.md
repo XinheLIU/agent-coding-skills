@@ -1,6 +1,11 @@
 ---
 name: acs-design-architecture
 description: Use when system boundaries, shared foundations, technology choices, or ADRs need design or review.
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:52+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Design Architecture

@@ -2,6 +2,11 @@
 name: acs-run-premortem
 description: Stress-test a plan by assuming it has already failed. Use when the user wants a pre-mortem, risk analysis, "what could go wrong" review, or devil's-advocate pass on any project or idea.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:51+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Pre-Mortem Analysis

@@ -1,12 +1,22 @@
 # Agent Instructions
 
-Last updated: 2026-10-04
+Last updated: 2026-11-11
 
 ## Memory and context
 
 [`docs/agents/memory.md`](docs/agents/memory.md) is the routing index: work root, retention window, decision-record home, and the census exclusion rules. Read it before writing anything durable, or before auditing which documents belong where.
 
 Decisions are recorded in [`docs/adr/`](docs/adr) and summarized in [`CHANGELOG.md`](CHANGELOG.md) under the release that shipped them. Execution plans and checklists belong in the gitignored work root, not in tracked directories.
+
+**Path-scoped context**: See `.claude/rules/` for additional context that loads when editing specific areas (protocols, references, authoring skills).
+
+## Skill description budget
+
+**Why**: The 260-byte limit per skill description and 5,000-byte total ensure all 45+ skill descriptions fit in a single context window during skill selection. This threshold was measured from Claude 3.5 Sonnet prefix budget testing on 2026-09-20.
+
+**Enforcement**: `python3 system/evals/validate_suite.py` checks these limits.
+
+**Expiry**: Revisit when frontier models change tokenization or skill count exceeds 60.
 
 ## Repository boundary
 

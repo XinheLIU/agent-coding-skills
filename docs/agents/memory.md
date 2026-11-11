@@ -1,6 +1,6 @@
 # Agent Memory Configuration
 
-Last updated: 2026-09-26
+Last updated: 2026-11-11
 
 Routing index for shared context in this repository, per [the shared protocol](../../system/protocols/skill-declarations.md). Pointers only — no normative facts live here.
 
@@ -30,6 +30,8 @@ Exclusion rules for a document census. Each names its reason code; see [the layo
 | `references/**` | `external` | Vendored upstream corpus, gitignored and read-only per [`AGENTS.md`](../../AGENTS.md) |
 | `README.md`, `installation.md`, `THIRD_PARTY_NOTICES.md`, `MIGRATION.md` | `interface` | Repository front door and legal; repair only a broken routing pointer inside them |
 
+Derived from `.gitignore`, `AGENTS.md` boundaries, and `build-plugins.py` output path. Last verified: 2026-11-11. Re-verify when build scripts change output directories.
+
 Census boundary is `git ls-files '*.md' '*.html'`. Do not walk the filesystem: `references/` alone adds roughly 1,900 files that no disposition applies to.
 
 ## Startup sequence
@@ -43,6 +45,7 @@ Census boundary is `git ls-files '*.md' '*.html'`. Do not walk the filesystem: `
 
 ```bash
 python3 scripts/validate-protocols.py     # registry parity, links, package closure
-python3 system/evals/validate_suite.py    # skill inventory, declarations, anchors
+python3 system/evals/validate_suite.py    # skill inventory, declarations, anchors, handoff, freshness
 python3 scripts/build-plugins.py          # regenerate plugins/ after any system/ edit
+python3 scripts/generate-presenter.py --type all  # generate HTML dashboards for human review
 ```

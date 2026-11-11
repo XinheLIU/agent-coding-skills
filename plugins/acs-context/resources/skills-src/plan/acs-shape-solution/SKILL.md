@@ -2,6 +2,11 @@
 name: acs-shape-solution
 description: Turn a validated demand or current-product baseline into a concrete solution with understood target experience, connected journeys, required capabilities, and a resolved product form and data basis. Use when defining what a product or feature should do from the user's side — including ambitious redesigns of existing products. For user stories from existing code without prior discovery, use acs-map-current-product first.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:40:02+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 Last updated: 2026-10-23

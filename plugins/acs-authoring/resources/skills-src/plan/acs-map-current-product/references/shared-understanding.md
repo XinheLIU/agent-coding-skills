@@ -3,6 +3,11 @@ protocol: acs:questioning
 version: 1.0.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/questioning.md
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:40:09+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Questioning and Shared Understanding

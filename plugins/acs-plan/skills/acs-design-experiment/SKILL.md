@@ -2,6 +2,11 @@
 name: acs-design-experiment
 description: Design a bounded experiment to resolve a named, falsifiable uncertainty cheaply. Invoked explicitly — not as a default scoping step — when a specific assumption can be tested before committing to the full solution. The experiment scope never becomes the product scope.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:50+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Design Experiment

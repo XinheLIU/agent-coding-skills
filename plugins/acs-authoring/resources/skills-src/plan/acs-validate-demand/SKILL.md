@@ -2,6 +2,11 @@
 name: acs-validate-demand
 description: Grade the evidence behind a product claim and issue a go/no-go verdict. Use when the user asks to validate an idea, critique a concept, check product-market fit, validate an active-product improvement, or decide whether something is worth building.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:40:08+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Validate Demand

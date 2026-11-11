@@ -1,6 +1,6 @@
 # One view contract for every task graph
 
-Last updated: 2026-10-01
+Last updated: 2026-11-11
 
 Change: task-graph rendering unification
 Status: accepted
@@ -17,13 +17,15 @@ The suite now has one contract, [`task-graph.md`](../../system/protocols/task-gr
 - **Colour is defined once**, as CSS custom properties under `:root` with a `prefers-color-scheme: dark` override. The graph had no dark mode before.
 - **Tag pills are neutral**, and the scanner's own type/readiness/status tags no longer render as pills. Purple "DATA" and brown "DEPLOY" pills competed with status colours, which is the same defect as the two palettes.
 
-## Considered options
+## Alternatives Considered
 
-- **Keep both renderers and align their palettes.** Rejected. `gen-roadmap.py` has no caller — only `CHANGELOG.md` mentioned it — and a second implementation is how the two palettes diverged in the first place.
-- **Keep the flat "one row per workstream" layout and only restyle.** Rejected. Node order within a row was the order the scanner found files, so the graph showed no parallelism: two tickets in the same workstream looked sequential whether or not either depended on the other. Waves make the parallel set readable, which is the question a delivery plan is asked.
-- **Draw the critical path in the accent orange-red of the reference design.** Rejected in favour of ink. Red already means `failed`, and a fourth colour meaning would recreate exactly the ambiguity this contract removes.
-- **Keep type/readiness/status as pills on the node.** Rejected. All three are already carried by the node colour and stated on the tooltip; as pills they clipped against a 190px node and competed with the overlay tags that carry information the colour does not.
-- **Version the status vocabulary but keep the old view statuses as aliases.** Rejected. Aliases mean two names for one state, which is the drift being removed. `frontier` is not a synonym for `ready`, because `ready` now also requires `Type: implementation`.
+| Alternative | Pros | Cons | Why Rejected |
+|---|---|---|---|
+| Keep both renderers, align palettes | Quick fix, preserves both tools | Two implementations will diverge again, gen-roadmap.py has no caller | Root cause of palette drift not addressed |
+| Flat "one row per workstream" layout, restyle only | Simpler change | Node order arbitrary (scanner order), hides parallelism | Doesn't show what can run in parallel, core value of graph |
+| Critical path in accent orange-red | Matches reference design | Red already means failed, creates fourth color meaning | Recreates ambiguity being removed |
+| Type/readiness/status as pills on node | Shows detail directly | All three already in color + tooltip, clips at 190px, competes with overlay tags | Visual clutter, redundant information |
+| Version vocabulary, keep old statuses as aliases | Backward compatibility | Two names for one state, frontier ≠ ready anymore | Perpetuates the drift being removed |
 
 ## Consequences
 
@@ -34,3 +36,13 @@ The suite now has one contract, [`task-graph.md`](../../system/protocols/task-gr
 - A test asserts that the rendered HTML contains no colour literal outside the palette token block, so the "defined once" rule is enforced rather than documented.
 - `render_dag.py` keeps its single `computeStatus` function in the emitted JavaScript so the test harness can run it under Node and compare the graph's statuses against the ticket cards' statuses.
 - `validate-report-html.py` decodes an internal link's fragment before matching it against the page's ids. It previously compared the raw text, so the delivery plan — whose ticket links percent-encode the `/` in a qualified id — failed its own `--version-only` gate on every ticket. The renderer's own test had decoded all along; only the validator had not.
+
+## Expiry Condition
+
+This decision should be revisited when:
+- A third renderer emerges needing different status vocabulary or palette
+- The seven-status model proves insufficient for new ticket types or workflows
+- The waves × lanes layout doesn't scale beyond current portfolio size (~25 tickets)
+- Contract versioning becomes a burden (frequent breaking changes to protocol)
+
+If none triggered by 2027-10-01, review anyway.

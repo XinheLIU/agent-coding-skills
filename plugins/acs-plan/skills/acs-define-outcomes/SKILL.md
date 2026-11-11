@@ -2,6 +2,11 @@
 name: acs-define-outcomes
 description: Turn a chosen solution into verifiable product commitments — for new products, existing-product increments, and ambitious redesigns alike. Use when defining what success looks like, specifying observable acceptance criteria, deciding which capabilities are committed, reduced, deferred, or excluded, prioritizing or cutting scope, or producing the outcome contracts design and engineering build against.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:50+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Define Outcomes

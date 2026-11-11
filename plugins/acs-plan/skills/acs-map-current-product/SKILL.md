@@ -2,6 +2,11 @@
 name: acs-map-current-product
 description: Map what an existing codebase already does as a product baseline. Use when the user asks what an app/codebase/product does, wants user stories from existing code, inherits a repo, audits implemented versus planned product behavior, or needs a baseline before improving an existing product.
 disable-model-invocation: true
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:39:50+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Map Current Product

@@ -1,6 +1,11 @@
 ---
 name: acs-validate-prototype
 description: Use when conversation cannot settle a specific behavior or interface question and a throwaway prototype could answer it.
+derived: true
+generator: scripts/build-plugins.py
+source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
+generated_at: 2026-11-11T13:40:01+08:00
+authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Validate Prototype

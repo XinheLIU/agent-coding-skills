@@ -289,4 +289,28 @@ if __name__ == "__main__":
     count = sum(1 for _ in (SUITE / "skills-src").rglob("SKILL.md"))
     checks = "inventory" if args.inventory_only else "inventory, catalog budget, declarations, local links/anchors"
     print(f"{count} source skills; {checks}: {'FAIL' if findings else 'PASS'}")
+
+    # Run additional behavioral validators
+    import subprocess
+    validators = [
+        (SUITE.parent / "scripts/validate-handoff.py", "handoff completeness"),
+        (SUITE.parent / "scripts/check-freshness.py", "freshness markers")
+    ]
+
+    for validator_path, validator_name in validators:
+        if validator_path.exists():
+            try:
+                result = subprocess.run(
+                    ["python3", str(validator_path)],
+                    cwd=SUITE.parent,
+                    capture_output=True,
+                    text=True
+                )
+                print(f"\n{validator_name}:")
+                print(result.stdout.strip())
+                if result.returncode != 0:
+                    findings.append(f"{validator_name} failed")
+            except Exception as e:
+                print(f"Warning: Could not run {validator_name}: {e}")
+
     sys.exit(bool(findings))

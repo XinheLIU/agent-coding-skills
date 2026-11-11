@@ -1,6 +1,6 @@
 # Cut technical design into aspect cards that share one record
 
-Last updated: 2026-09-29
+Last updated: 2026-11-11
 
 Change: technical design reorganization
 Status: accepted
@@ -20,12 +20,14 @@ The set is now five vertical aspect cards plus a thin router:
 
 Each card assesses the current state, designs the target, and reviews a proposal for its one aspect. Each writes its own section of `docs/design/technical-design.md` and its own rows in one findings ledger. One HTML view is derived from that record.
 
-## Considered options
+## Alternatives Considered
 
-- **Keep the design/review split and share only an output format.** This fixes the scattered files but keeps each aspect's judgment in two places, with nothing to stop them drifting. Rejected.
-- **One large technical-design skill.** This gives a single output, but it recreates the imbalance the review found and makes it impossible to run one aspect alone. Rejected.
-- **Four cards, with test strategy folded into contracts.** Fewer skills, but verification planning would stay a subsection nobody owns, and that gap is the one the review found. Rejected in favor of five.
-- **Keep a separate foundation skill.** Foundations are a decision (what to share, in which form), which belongs to ARC, and a contract shape, which belongs to MOD. A separate skill duplicated both. Folded in.
+| Alternative | Pros | Cons | Why Rejected |
+|---|---|---|---|
+| Keep design/review split, share output format | Fixes scattered files | Each aspect's judgment in two places, can drift | Doesn't solve fundamental fragmentation |
+| One large technical-design skill | Single output, unified view | Recreates imbalance, can't run one aspect alone | Loses modularity, too coarse-grained |
+| Four cards (fold test strategy into contracts) | Fewer skills to maintain | Verification planning becomes orphaned subsection | Test strategy gap was core finding from review |
+| Keep separate foundation skill | Preserves existing boundary | Foundations duplicate ARC decisions and MOD contracts | No unique responsibility remained |
 
 ## Consequences
 
@@ -45,3 +47,12 @@ Each card assesses the current state, designs the target, and reviews a proposal
   - test gaps start from `TST` critical paths
 - `verification.trace_matrix` replaces `implementation_gap_map` and `implementation_alignment`.
 - The design memory contract (v1.3.0) names the technical record next to the UX triad.
+
+## Expiry Condition
+
+This decision should be revisited when:
+- The five-aspect model proves too fine-grained (frequent need to run all five together suggests merging)
+- A new aspect emerges that doesn't fit the five cards (e.g., performance, security) requiring reorganization
+- Skills remain unused individually (usage metrics show cards only invoked via router)
+
+If none triggered by 2027-09-29, review anyway.
