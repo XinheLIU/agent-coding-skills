@@ -26,7 +26,7 @@ A domain contract never teaches HTML; a format file never defines ownership; a P
 | [Shared Context](skill-declarations.md) | L0/L4 | Declaring inputs/outputs, classifying records, resolving identity, handing off or cleaning up |
 | [Coordination](context-coordination.md) | L4 | Assembling context, serializing contributions, resuming a run or routing review |
 | [Presenter](presenter.md) | L3 | Producing a human view, reconciling feedback or retaining reviewed content |
-| [HTML records](html-records.md) | L2 | Writing or retrieving canonical HTML memory documents |
+| [Canonical HTML records](canonical-html-records.md) | L2 | Writing or retrieving canonical HTML memory documents |
 | [Product](product-memory.md) | L1 | Reading or changing product records, requirements or product decisions |
 | [Design](design-memory.md) | L1 | Changing design authority, contracts, prototypes or design decisions |
 | [Engineering](engineering-memory.md) | L1 | Planning, implementing, testing or retaining verification evidence |

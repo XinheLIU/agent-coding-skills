@@ -1,8 +1,37 @@
 # Changelog
 
-Last updated: 2026-10-23
+Last updated: 2026-11-11
 
 ## Unreleased
+
+### Memory protocol v1.5.0 enhancements
+
+Enhanced the memory protocol with three improvements while maintaining full backwards compatibility with 45+ existing skills:
+
+**Structural boundaries (protocol:acs:skill-declarations v1.5.0):**
+- Added memory boundary enforcement section with directory discipline, cross-boundary reference rules, and misfiling detection
+- Split html-records.md into canonical-html-records.md (L2, retained artifacts) and enhanced presenter.md (L3, derived views)
+- Zero changes to HTML rendering behavior - all existing outputs unchanged
+
+**Storage format enhancements:**
+- Added wiki link syntax `[[file#anchor]]` for agent-facing Markdown (specs, tickets, ADRs, design docs)
+- Added navigation guidance for complex documents (inner vs external references)
+- Extended consumed-revisions with `tool` and `generated` fields for external tool outputs (codemap, coverage tools, metrics)
+- External tool memory lifecycle documented in context-coordination.md v1.3.0
+
+**Exit distinction (what-why-how):**
+- Extended handoff envelope with three categories: what (outputs → Persistent), why (rationale → ADRs), how (method → Working)
+- Aligns with existing retention rule "keep why, drop how"
+- Retention mapping by category explicit in skill-declarations.md
+
+**Registry updates:**
+- canonical-html-records v2.0.0 (new)
+- html-records-v1 v1.2.0 (deprecated, archived for reference)
+- presenter v1.4.0 (minor: HTML format clarification)
+- context-coordination v1.3.0 (minor: external tool outputs)
+- skill-declarations v1.5.0 (minor: boundaries, wiki links, what-why-how)
+
+All changes are additive and optional. Existing skills continue working without modification.
 
 ### Align skills with the reference corpus
 

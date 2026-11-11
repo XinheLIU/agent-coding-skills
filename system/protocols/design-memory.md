@@ -59,7 +59,7 @@ MECE guides the boundary, not a hard constraint: a fact needed after the effort 
 
 ## The canonical prototype
 
-`docs/design/prototype.html` is one self-contained, git-tracked HTML document under the [HTML record format](html-records.md); its stable identity, self-containment, and closed-attribute discipline (including `data-attr-reason`) come from that format. Design-specific vocabulary:
+`docs/design/prototype.html` is one self-contained, git-tracked HTML document under the [Canonical HTML record format](canonical-html-records.md); its stable identity, self-containment, and closed-attribute discipline (including `data-attr-reason`) come from that format. Design-specific vocabulary:
 
 - **One `<section>` per surface** (a screen, page, or self-contained component), carrying:
   - `data-surface="<kebab-slug>"` — stable identity, preserved across edits

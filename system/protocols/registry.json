@@ -7,14 +7,14 @@
       "title": "Skill Context Declaration Contract",
       "canonical": "protocols/skill-declarations.md",
       "anchor": "#skill-declarations",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "status": "stable"
     },
     "context-coordination": {
       "id": "protocol:acs:context-coordination",
       "title": "Context Coordination Workflow",
       "canonical": "protocols/context-coordination.md",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "status": "stable"
     },
     "orchestration": {
@@ -52,18 +52,25 @@
       "version": "1.2.0",
       "status": "stable"
     },
-    "html-records": {
-      "id": "protocol:acs:html-records",
-      "title": "HTML Record Format",
-      "canonical": "protocols/html-records.md",
-      "version": "1.2.0",
+    "canonical-html-records": {
+      "id": "protocol:acs:canonical-html-records",
+      "title": "Canonical HTML Record Format",
+      "canonical": "protocols/canonical-html-records.md",
+      "version": "2.0.0",
       "status": "stable"
+    },
+    "html-records-v1": {
+      "id": "protocol:acs:html-records-v1",
+      "title": "HTML Record Format (Deprecated)",
+      "canonical": "protocols/html-records-v1.md",
+      "version": "1.2.0",
+      "status": "deprecated"
     },
     "presenter": {
       "id": "protocol:acs:presenter",
       "title": "Presenter and Human Review Contract",
       "canonical": "protocols/presenter.md",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "status": "stable"
     },
     "task-graph": {
@@ -77,6 +84,13 @@
       "id": "protocol:acs:questioning",
       "title": "Questioning and Shared Understanding",
       "canonical": "protocols/questioning.md",
+      "version": "1.0.0",
+      "status": "stable"
+    },
+    "layer-model": {
+      "id": "protocol:acs:layer-model",
+      "title": "Three-Layer Conceptual Model",
+      "canonical": "protocols/layer-model.md",
       "version": "1.0.0",
       "status": "stable"
     }

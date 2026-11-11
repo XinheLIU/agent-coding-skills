@@ -1,11 +1,20 @@
 ---
-protocol: acs:html-records
+protocol: acs:html-records-v1
 version: 1.2.0
-status: stable
-canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/html-records.md
+status: deprecated
+canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/html-records-v1.md
 ---
 
-# HTML Record Format
+# HTML Record Format (Deprecated)
+
+**This protocol has been split into two protocols as of 2026-11-11:**
+
+- **[Canonical HTML Records](canonical-html-records.md)** (L2) - for product.html, prototype.html, and other retained domain artifacts
+- **[Presenter](presenter.md)** (L3) - for derived views, reports, and rebuilable HTML
+
+Please use the specific protocol for your use case. This file is retained for reference only.
+
+---
 
 Last updated: 2026-10-11
 

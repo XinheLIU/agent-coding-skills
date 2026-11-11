@@ -1,13 +1,13 @@
 ---
 protocol: acs:context-coordination
-version: 1.2.0
+version: 1.3.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/context-coordination.md
 ---
 
 # Context Coordination
 
-Last updated: 2026-10-23
+Last updated: 2026-11-11
 
 The active agent performs this coordinator role under the [shared protocol](skill-declarations.md), including when invoking a skill standalone. This is a Harness contract supported by a read-only executable kernel, not a new coordination service. Domain skills return results and proposed transitions; the coordinator applies shared state changes through capabilities actually available in the session.
 
@@ -17,7 +17,44 @@ The [harness architecture](../docs/harness-architecture.md) defines source ident
 
 The source-checkout [coordination kernel](../../scripts/acs-coordination.py) provides `resolve`, `status`, `freshness`, `verify`, and `checks` commands; run `python3 scripts/acs-coordination.py --help` and each command's `--help` for arguments and input formats. It reuses the canonical task scanner, evidence checker, catalog validator and derived-surface checker. Hosts resolve explicit references and configured tracker/active-state pointers under the [resolution precedence](skill-declarations.md#repository-configuration-and-resolution), then supply local paths. The local Markdown adapter rejects ambiguous task IDs; it does not replace an established tracker or infer identity from a branch name.
 
-For file premises, the `freshness` command reads optional `acs-consumed-revisions` JSON fences inside the owning Markdown record. Each binding names `source` (relative to that record), `revision` (SHA-256 of exact file bytes), and affected `scope`; its command help defines the format. This is an in-record relationship, not a sidecar status store. Unbound records remain unassessed. Missing, changed, or unsupported revisions are review candidates; malformed bindings fail. Other tracker/HTML/environment revision formats require a host adapter or domain review. The kernel reports candidates without deciding material impact, propagating status, or erasing accepted history.
+### Consumed revisions and external tool outputs
+
+For file premises, the `freshness` command reads optional `acs-consumed-revisions` JSON fences inside the owning Markdown record. Each binding names `source` (relative to that record), `revision` (SHA-256 of exact file bytes), and affected `scope`; its command help defines the format. This is an in-record relationship, not a sidecar status store. Unbound records remain unassessed. Missing, changed, or unsupported revisions are review candidates; malformed bindings fail.
+
+**External tool outputs** (codemap, ast-grep, coverage tools, custom analyzers) can be recorded as consumed premises:
+
+```json
+acs-consumed-revisions
+[
+  {
+    "source": "../../../../.codemap/structure.json",
+    "revision": "sha256:def456...",
+    "scope": "module dependency graph",
+    "tool": "codemap v0.5.2",
+    "generated": "2026-11-10T15:30:00Z"
+  }
+]
+```
+
+Optional fields:
+- `tool`: Tool name and version that generated the file
+- `generated`: ISO 8601 timestamp when generated
+
+**External tool memory lifecycle:**
+1. External tools generate JSON/structured data
+2. Skills read via consumed-revisions, interpret facts, record in canonical memory (product.html, design decisions, etc.)
+3. Tool outputs are evidence, not canonical facts
+4. Freshness: mark `needs review` if `generated` timestamp > 7 days old, even if file hash matches
+5. Tools can regenerate on demand; skills re-interpret and update canonical records
+
+**Supported patterns:**
+- Structure analysis: codemap file/module graphs → MOD section in technical-design.md
+- Dependency tracking: codemap imports/exports → consumed-revisions in specs
+- Test coverage: coverage.json → verification.criteria mappings
+- Code metrics: complexity.json → technical debt decisions
+- Custom tooling: any JSON with source/scope/revision contract
+
+Other tracker/HTML/environment revision formats require a host adapter or domain review. The kernel reports candidates without deciding material impact, propagating status, or erasing accepted history.
 
 `verify` compares recorded evidence with independently resolved dispatch and completion identities; it cannot prove the command ran. `checks` runs fixed repository validators and the builder's `--check`; derived comparison uses temporary scratch, leaving the selected output unchanged. All commands emit JSON; nonzero means invalid input, review candidates, rejected evidence, or a failed check. No command acquires claims, writes canonical records, runs evidence-supplied commands, delegates, or grants authorization. Shared-write serialization, claims, approval and domain judgment remain the obligations below. Installations without the source-checkout CLI must expose a verified binding or report the capability unavailable; a packaged link alone is not runtime support.
 

@@ -55,3 +55,11 @@ Use `plan/acs-explore-unknowns` for multi-session decision wayfinding. Technical
 Skip to `build/` when `DESIGN.md` exists with settled module boundaries and interface contracts, vocabulary is stable, and the change fits the existing architecture.
 
 Both UX and technical branches may run for the same effort. Every design skill can read the product document resolved through `docs/agents/memory.md` and the configured run recovery entry. Each skill also runs standalone.
+
+---
+
+## Layer Context
+
+The `design/` phase operates in the **Business Layer (业务层)**: defining *how* capabilities are delivered, both in terms of user experience (UX design) and system structure (technical design). Design skills answer questions about flows, interactions, module boundaries, contracts, and business rules.
+
+See [layer-model](../../protocols/layer-model.md) for the full three-layer model and how product, business, and engineering concerns interact.

@@ -93,3 +93,11 @@ flowchart LR
 
 **Stalled effort:**
 `acs-ideate-product` reads the configured run recovery entry and artifacts, reports which question is open, routes there.
+
+---
+
+## Layer Context
+
+The `plan/` phase operates in the **Product Layer (产品层)**: defining *what* capabilities exist, *who* uses them, and *why* they matter. Product skills answer questions about problems, intent, scope, requirements, and priorities before any design or implementation begins.
+
+See [layer-model](../../protocols/layer-model.md) for the full three-layer model and how product, business, and engineering concerns interact.

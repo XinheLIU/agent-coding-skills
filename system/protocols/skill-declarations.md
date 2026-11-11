@@ -1,13 +1,13 @@
 ---
 protocol: acs:skill-declarations
-version: 1.4.1
+version: 1.5.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/skill-declarations.md
 ---
 
 # Shared Context Protocol
 
-Last updated: 2026-10-23
+Last updated: 2026-11-11
 
 This is the suite's canonical lifecycle, identity, ownership, and handoff contract. Domain contracts specialize artifact meaning; workflows coordinate execution. It applies to standalone skills as well as composed workflows.
 
@@ -39,6 +39,71 @@ Location does not establish class in either direction. A tracked execution plan,
 The [Presenter](presenter.md) organizes Human Review Views from referenced records. Reports, HTML companions, roadmaps and code indexes are derived views, not a third memory or independent fact source. A view may show explicitly labelled Working information; every unique domain conclusion needed for review or later work must first reach Persistent Memory. Rebuild views from declared sources; validate generated indexes against code. A reviewed view retained as decision evidence belongs to Persistent history, not another current source.
 
 Keep established HTML and Markdown formats; no synchronized Markdown twin of canonical HTML is required. `Last updated` is documentation metadata, not proof of freshness.
+
+## Memory boundary enforcement
+
+### Directory discipline
+
+| Memory | Allowed roots | Detection |
+|--------|---------------|-----------|
+| Working | `.scratch/`, `<work-root>/<run-id>/`, explicitly configured working directories | Gitignored, removed after retention window |
+| Persistent | `docs/`, `system/`, root-level project files, explicitly configured canonical homes | Version-controlled, retained per domain rules |
+| Presenter | Derived into `.scratch/presenter/`, `docs/changes/<id>/*.html` (dated or `view-kind="living"`), any path marked `view-kind` | Rebuildable from declared sources |
+
+### Cross-boundary reference rules
+
+**Working → Persistent:** Allowed. Working consumes persistent records with consumed-revisions bindings.
+
+**Working → Working:** Allowed within same run, use relative paths. Cross-run requires promotion to Persistent first.
+
+**Persistent → Persistent:** Allowed. Use relative links, maintain stable IDs across versions.
+
+**Persistent → Working:** Prohibited. Persistent records must not depend on disposable state. Use `needs review` + question record to block dependent work until input is promoted.
+
+**Presenter → any memory:** Presenter reads both but owns neither. Always declares source records and revisions.
+
+**Any → Presenter:** Links to presenter views are informational only (for human reading). Never make presenter output a required input; always link canonical sources.
+
+### Misfiling detection
+
+Indicators a record is misfiled:
+
+**Working misclassified as Persistent:**
+- Execution checklist in version-controlled docs/ (should be in .scratch/<run-id>/state.md)
+- Temporary analysis in docs/ with no citation from canonical records
+- Draft with status markers but no persistent ticket ID
+
+**Persistent misclassified as Working:**
+- Accepted decision ADR in .scratch/ (should be docs/adr/)
+- Canonical spec in working directory referenced by downstream skills
+- Product/design HTML record in .scratch/ that tracks link to
+
+**Correction:** Reclassify immediately, update references, record the repair reason.
+
+## Wiki link syntax
+
+In agent-facing Markdown files (specs, tickets, ADRs, design docs, .scratch/ state), use wiki link syntax for easier navigation:
+
+```markdown
+[[record-id]]           → links to #record-id in same file
+[[file#record-id]]      → links to file.md#record-id
+[[path/to/file#id]]     → explicit relative path
+```
+
+**Scope:** docs/changes/\*/spec.md, ticket.md, docs/adr/\*.md, docs/design/\*.md (not .html), .scratch/\*/\*.md
+
+**NOT in:** SKILL.md frontmatter (keep explicit YAML), HTML files (use `<a href="#id">`), protocol files (use explicit relative links), README.md or public-facing docs (standard Markdown only)
+
+**Resolution rules:**
+1. `[[id]]` without `/` or `.` → search for `id=` or `# id:` or `<article id="id">` in current file
+2. `[[filename#id]]` → resolve filename relative to current file's directory, then to `#id` within it
+3. `[[path/to/file#id]]` → explicit relative path
+4. Validation: all wiki links must resolve within repository boundary
+
+**Reference types:**
+- **Same-document (inner):** Use `#anchor` or `[[anchor]]` for references within current file
+- **Cross-document:** Use relative paths `../path/to/file.md#anchor` or `[[file#anchor]]`
+- **Consumed revisions:** When a cross-document reference is a premise, add to consumed-revisions fence
 
 ## Repository configuration and resolution
 
@@ -146,6 +211,8 @@ Skills may be owners, record-level contributors, consumers, or transient operati
 
 Load [Product](product-memory.md), [Design](design-memory.md), [engineering and verification](engineering-memory.md), or [Operations](operations-memory.md) detail only for the affected domain.
 
+See [layer-model](layer-model.md) for the three-layer conceptual overlay on these domains: Product Layer (产品层), Business Layer (业务层), and Engineering Foundation Layer (工程底座层).
+
 ## Handoff envelope
 
 Apply [Phase boundaries](context-coordination.md#phase-boundaries) to determine when a handoff is required. Every required handoff contains:
@@ -153,13 +220,47 @@ Apply [Phase boundaries](context-coordination.md#phase-boundaries) to determine 
 ```text
 change/task identity + scope
 references and consumed revisions
-delta + accepted decision references
+what: outputs produced
+why: decisions and rationale
+how: method summary
 Rulings made: [Ruling: <what> — <why> — <cost if wrong>; record reference + review due]
 unresolved questions and blocking effects
 next action
 ```
 
-The **Rulings made** list is required; use an empty list when no rulings were made. Carry mechanical and provisional taste rulings from the recovery entry, identifying classification and task/revision, and link consequential rulings retained in Persistent Changes. Include any pending taste review; a ruling is not an accepted decision unless acceptance is recorded. Failed tickets include retry counts, stop reasons, and blocking effects under the [failure policy](orchestration.md#failure-policy).
+### What-Why-How distinction
+
+**What (outputs produced):**
+- Artifacts created or updated (with paths/IDs and revisions)
+- Status transitions (proposed→accepted, pending→done, etc.)
+- Evidence records (criterion → test → result mappings)
+- Affected surfaces/modules/contracts
+- Verification status (passed/blocked/not-run)
+
+**Why (decisions and rationale):**
+- Decisions made during execution with basis
+- Trade-offs considered and choices with alternatives rejected
+- Assumptions recorded and constraints discovered
+- Risk assessments and mitigations selected
+- Scope adjustments with justification
+
+**How (method summary):**
+- Approach used (TDD, prototype-driven, incremental, etc.)
+- Tools/capabilities invoked (optional design slots, external tools)
+- Decomposition strategy (if complex)
+- Coordination pattern (serial, parallel, delegated)
+
+### Retention by category
+
+| Category | Retained as | Location | Example |
+|----------|-------------|----------|---------|
+| What | Persistent evidence | change.implementation_evidence, verification.criteria | "AC-3 passed at revision abc123, see evidence.json" |
+| Why | Persistent rationale | decisions/, adr/, product.html decision records | "Chose inline feedback over modal to preserve task continuity (ADR-7)" |
+| How | Working summary or omitted | .scratch/<run-id>/state.md, not retained post-cleanup | "Used TDD with 3 red-green cycles, see detailed log" |
+
+This aligns with the retention rule: code, tests, and diffs establish **what** and **how** (reconstructible); rationale establishes **why** (not reconstructible).
+
+**Rulings made** list is required; use an empty list when no rulings were made. Carry mechanical and provisional taste rulings from the recovery entry, identifying classification and task/revision, and link consequential rulings retained in Persistent Changes. Include any pending taste review; a ruling is not an accepted decision unless acceptance is recorded. Failed tickets include retry counts, stop reasons, and blocking effects under the [failure policy](orchestration.md#failure-policy).
 
 References must be accessible to the receiver, including across worktrees. If a reference cannot be shared directly, transport a bounded, revision-labelled excerpt as temporary Working Memory, identifying its canonical source and expiry/revalidation condition. Do not turn the excerpt into a second requirements source. Persist records and minimum evidence needed by the receiver before handing off, including proposed inputs; private conversation is insufficient. Attach the configured run checkpoint only for execution recovery and a view link only for human reading. A view never replaces canonical references. Review feedback follows [Presenter review reconciliation](presenter.md#review-reconciliation).
 

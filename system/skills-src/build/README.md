@@ -38,3 +38,11 @@ Specs own requirements, tickets own durable status/dependencies/readiness, and t
 - Every handoff uses the [shared envelope](../../protocols/skill-declarations.md#handoff-envelope).
 
 Verified code goes to `quality/review` and `test`. Product and Design retain ownership of substantive scope, behavior, and contract decisions.
+
+---
+
+## Layer Context
+
+The `build/` phase operates in the **Engineering Foundation Layer (工程底座层)**: *how* the system is built from accepted designs. Build skills handle decomposition, execution planning, implementation, and evidence generation.
+
+See [layer-model](../../protocols/layer-model.md) for the full three-layer model and how product, business, and engineering concerns interact.
