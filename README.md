@@ -1,6 +1,6 @@
 # Agent Coding System
 
-Last updated: 2026-11-11
+Last updated: 2026-12-05
 
 Inspired by the [AI-native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) from Anthropic.
 
@@ -84,13 +84,13 @@ The contracts layer so each file answers one question:
 
 | Layer | Answers | Read |
 | --- | --- | --- |
-| L0 Memory model | What memory exists, how records gain identity, freshness, and retention | [skill-declarations.md](system/protocols/skill-declarations.md) |
+| L0 Memory model | What memory exists, how records gain identity, freshness, and retention; which root — run, project, or shared workspace — holds each record | [skill-declarations.md](system/protocols/skill-declarations.md) · [context-placement.md](system/protocols/context-placement.md) |
 | L1 Domain records | Which records each domain owns and what their statuses mean | [product](system/protocols/product-memory.md) · [design](system/protocols/design-memory.md) · [engineering](system/protocols/engineering-memory.md) · [operations](system/protocols/operations-memory.md) |
-| L2 Formats | How records serialize | [html-records.md](system/protocols/html-records.md) · [working-memory.md](system/skills-src/context/acs-init-context/references/working-memory.md) · [ADR](system/skills-src/context/acs-init-context/references/ADR-FORMAT.md) / [CONTEXT](system/skills-src/context/acs-init-context/references/CONTEXT-FORMAT.md) templates |
+| L2 Formats | How records serialize | [canonical-html-records.md](system/protocols/canonical-html-records.md) · [working-memory.md](system/skills-src/context/acs-init-context/references/working-memory.md) · [ADR](system/skills-src/context/acs-init-context/references/ADR-FORMAT.md) / [CONTEXT](system/skills-src/context/acs-init-context/references/CONTEXT-FORMAT.md) templates |
 | L3 Presenter | How humans read and review, and how feedback is reconciled | [presenter.md](system/protocols/presenter.md) → [visual report](system/skills-src/authoring/references/visual-report.md) · [tabbed report](system/skills-src/authoring/references/tabbed-discovery-report.md) |
 | L4 Runtime | How the coordinator assembles context, serializes writes, and dispatches work | [context-coordination.md](system/protocols/context-coordination.md) · [orchestration.md](system/protocols/orchestration.md) |
 
-Start at the [protocols index](system/protocols/README.md); the accepted [design rationale](system/docs/context-memory-presenter-proposal.md) explains the trade-offs. In a target repository, `/acs-init-context` writes `docs/agents/memory.md` (routing), keeps run scratch under `.scratch/<run-id>/`, and records local changes under `docs/changes/<change-id>/`.
+Start at the [protocols index](system/protocols/README.md); the accepted [design rationale](system/docs/context-memory-presenter-proposal.md) explains the trade-offs. In a target repository, `/acs-init-context` writes `docs/agents/memory.md` (routing), keeps run scratch under `.scratch/<run-id>/`, and records local changes under `docs/changes/<change-id>/`. To work across several repositories, its workspace mode sets up a home repository whose `docs/agents/workspace.md` points at each project while each project points back; a monorepo uses the same layout with declared package boundaries.
 
 ## Skill organization
 

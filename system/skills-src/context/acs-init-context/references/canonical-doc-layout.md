@@ -1,8 +1,8 @@
 # Canonical Documentation Layout
 
-Last updated: 2026-09-26
+Last updated: 2026-12-05
 
-[PROTOCOL.md](../../../../protocols/skill-declarations.md#two-memories-and-a-presenter) defines Working/Persistent Memory and Presenter. This guide maps artifact roles to homes; it does not define another layer system. Preserve configured paths and formats.
+[PROTOCOL.md](../../../../protocols/skill-declarations.md#two-memories-and-a-presenter) defines Working/Persistent Memory and Presenter. This guide maps artifact roles to homes inside one root; it does not define another layer system. [Context placement](../../../../protocols/context-placement.md#placement-table) decides which root — run, project or workspace — holds each role, and reads the context layer from the class or reason code below. Preserve configured paths and formats.
 
 | Artifact role | Memory / home |
 | --- | --- |
@@ -11,11 +11,13 @@ Last updated: 2026-09-26
 | Ticket, requirements, review proposals, accepted contracts/designs, decisions, verification, release references | Persistent Changes; existing tracker/docs, otherwise tracked `docs/changes/<change-id>/` |
 | Execution plan, claims, checklist, drafts, raw logs, session handoff | Working; configured work root |
 | Code map or roadmap view | Presenter view derived from declared sources; no independent facts |
-| AGENTS.md and docs/agents/memory.md | Routing indexes into the above; no duplicate normative facts |
+| AGENTS.md, docs/agents/memory.md and docs/agents/workspace.md | Routing indexes into the above; no duplicate normative facts |
 | Product source — the artifact this repository builds | `NOT-CONTEXT: product-source`; governed by its own domain skills, not by retention |
 | Generated build output reproducible from source | `NOT-CONTEXT: generated`; report staleness, never edit in place |
 | Vendored or copied third-party corpus | `NOT-CONTEXT: external`; read-only, never edited or committed |
 | Repository interface and legal — README, LICENSE, notices, install guide | `NOT-CONTEXT: interface`; repair only a broken routing pointer inside them |
+| Authored agent tooling used here, not built as the product — skills, path-scoped rules, hooks, agent configuration | `NOT-CONTEXT: tooling`; governed by its authoring workflow, not by retention; placement still applies |
+| Credentials, secret files, instance configuration, personal data | `NOT-CONTEXT: private`; never opened; counted by path rule only |
 
 A changelog is not `NOT-CONTEXT`. It is the promotion destination for retained summaries, which makes it Persistent Changes: a compacted, release-linked history.
 
@@ -24,6 +26,8 @@ A product HTML document may contain Persistent Intent, Current and Changes recor
 ## Classification during setup or sync
 
 Classify on two axes. The memory class says what kind of record a document is; the disposition says what happens to it. Keeping them separate stops a state (`OK`), a gap (`MISSING`) and an action (`PROMOTE`) from competing for one column.
+
+When a census covers a workspace, each row also records its placement — `run`, `project` or `workspace` — and a misplaced row records `current → target`. Placement says where a record lives, not what kind it is.
 
 | Memory class | Holds |
 | --- | --- |
@@ -40,8 +44,9 @@ Classify on two axes. The memory class says what kind of record a document is; t
 | `OK` | Correct home, usable evidence and references |
 | `UPDATE` | Repair a stale assertion or reference within ownership; freshness needs evidence, not merely a new date |
 | `STRUCTURAL` / `MISSING` | Repair missing routing or required substantive context; do not scaffold empty domains |
-| `MOVE` / `PROMOTE` | Reconcile a durable fact from scratch into its domain's canonical record and leave a pointer |
-| `COMPACT` | Retain compact Persistent Changes and reconcile Persistent Current; remove only disposable execution detail |
+| `MOVE` / `PROMOTE` | Reconcile a durable fact from scratch into its domain's canonical record inside one root and leave a pointer |
+| `RELOCATE` | Move a record to the placement its readers require — project to workspace or back — with a provenance line, inbound references updated in every scanned root, and a pointer at the old path; see [relocation](../../../../protocols/context-placement.md#relocation) |
+| `COMPACT` | Retain compact Persistent Changes and reconcile Persistent Current; remove only disposable execution detail. Applies to any Persistent Changes row in a **completed or partial effort** that contains transcript-class content (per-task logs, raw outputs, screenshots, procedure traces, intermediate drafts). Files recording *what criterion was met*, *at which revision*, *what failed*, or *why* are retained; files recording only *how* work was done are compacted. |
 | `DELETE` | Remove a redundant copy or reconciled scratch within authorized scope after checking inbound links and unique evidence |
 | `EXPIRE` | Remove Working Memory past the retention window after promoting its unique durable facts and obtaining explicit confirmation; age authorizes the decision, not the skipping of promotion |
 | `OUT-OF-SCOPE` | A `NOT-CONTEXT` row: named, counted, and not acted on; a broken routing pointer inside it is still `UPDATE` |
@@ -65,6 +70,13 @@ Class follows role, not location. A tracked, committed execution plan under `doc
 Every document in the boundary appears in exactly one classification row, or inside one named exclusion rule carrying its file count. Classified rows plus excluded counts equal the scan count; that arithmetic is what makes the census reviewable, and "etc." breaks it.
 
 Current-state architecture or runbook summaries are useful when they explain present truth and cite executable sources. Do not delete them merely because source code can also answer part of the question. No classification authorizes rewriting another domain's accepted decisions.
+
+**Stale current-state documents** — architecture descriptions or runbook summaries that no longer reflect present truth — are not historical decision records. They have exactly two valid outcomes:
+
+- **Extract + `EXPIRE`:** If the document preserves a *decision* (why A was chosen over B), extract that rationale into an ADR, record a one-line CHANGELOG entry, then apply disposition `EXPIRE` to the original.
+- **`EXPIRE` directly:** If the document contains only state description with no surviving decision rationale, apply `EXPIRE` without an ADR.
+
+"Keep as a historical reference" requires naming the specific decision it documents. A file marked `needs review` must resolve to one of the two paths above — it may not remain indefinitely on the `needs review` marker alone.
 
 ## Verification
 

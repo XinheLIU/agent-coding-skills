@@ -4,14 +4,14 @@ description: Route a product effort to the right next step. Use when the user ha
 disable-model-invocation: true
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:50+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:24+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Ideate Product
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -49,7 +49,7 @@ This skill diagnoses which question is actually open and routes there. It owns n
 its own and writes no analysis — every substantive output belongs to the skill it routes to.
 
 
-## Boundary
+## Boundaries
 
 Routing only. Do not perform the analysis yourself: no demand classification, no user stories,
 no feature triage. If you find yourself writing content for a downstream artifact, invoke that

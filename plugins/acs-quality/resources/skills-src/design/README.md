@@ -1,14 +1,14 @@
 ---
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:58+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:27+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Design
 
-Last updated: 2026-09-29
+Last updated: 2026-12-05
 
 How the product should work, at three levels: what capabilities it provides (requirements), how users experience it (UX), and how the system is structured under the hood (technical). Three sequential sub-phases with explicit boundaries and handoffs — run the full [`design` workflow](../../workflows/design.md) or enter individual sub-phases directly.
 
@@ -34,7 +34,7 @@ Skip requirements when an existing canonical spec already covers the change. Rou
 
 ### UX (`ux/`)
 
-Enter when what the user sees or navigates is undecided. Prerequisite: `specs/<spec>.md` from requirements. Shared design understanding is a triad — `product.html` is why, root `DESIGN.md` is how, `docs/design/ux-design.html` is what. The pipeline runs in stages — enter at the earliest unsettled one:
+Enter when what the user sees or navigates is undecided. Prerequisite: `specs/<spec>.md` from requirements. Shared design understanding is a triad — `product.html` is why, root `DESIGN.md` is how, `docs/design/prototype.html` is what. The pipeline runs in stages — enter at the earliest unsettled one:
 
 - `ux/design-context` — no design authority yet (no root `DESIGN.md`; a legacy `docs/design/system.md` counts but should be migrated), or a reference site/brand to import
 - `ux/validate-prototype` — validate whether a design approach is worth building; throwaway variants, decision recorded, control returns
@@ -43,11 +43,11 @@ Enter when what the user sees or navigates is undecided. Prerequisite: `specs/<s
 - `ux/acs-design-implement` — styled section approved, needs production code
 - Full pipeline doc: [`workflows/design.md`](../../workflows/design.md); UX system + external dispatch: [`ux/README.md`](ux/README.md); external tool catalog: [`ux/external-skills.md`](ux/external-skills.md)
 
-UX skills operate on the whole product, not individual pages. One design document (`docs/design/ux-design.html`) encodes the complete product vision; sections transition from wireframe → styled → implemented as gates are passed.
+UX skills operate on the whole product, not individual pages. One design document (`docs/design/prototype.html`) encodes the complete product vision; sections transition from wireframe → styled → implemented as gates are passed.
 
 ### Technical (`technical/`)
 
-Enter when the system's shape is undecided. Prerequisite: `specs/<spec>.md`; `docs/design/ux-design.html` strongly recommended.
+Enter when the system's shape is undecided. Prerequisite: `specs/<spec>.md`; `docs/design/prototype.html` strongly recommended.
 
 Technical design is five aspect cards writing one record, `docs/design/technical-design.md`, with one derived view (see [`technical/README.md`](technical/README.md)):
 
@@ -63,3 +63,11 @@ Use `plan/acs-explore-unknowns` for multi-session decision wayfinding. Technical
 Skip to `build/` when `DESIGN.md` exists with settled module boundaries and interface contracts, vocabulary is stable, and the change fits the existing architecture.
 
 Both UX and technical branches may run for the same effort. Every design skill can read the product document resolved through `docs/agents/memory.md` and the configured run recovery entry. Each skill also runs standalone.
+
+---
+
+## Layer Context
+
+The `design/` phase operates in the **Business Layer (业务层)**: defining *how* capabilities are delivered, both in terms of user experience (UX design) and system structure (technical design). Design skills answer questions about flows, interactions, module boundaries, contracts, and business rules.
+
+See [layer-model](../../protocols/layer-model.md) for the full three-layer model and how product, business, and engineering concerns interact.

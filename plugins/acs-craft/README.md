@@ -1,6 +1,6 @@
 # acs-craft
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Context lifecycle and authoring skills for the ACS suite.
 

@@ -1,6 +1,6 @@
 # acs-quality
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Code review, refactoring, debugging, and incident diagnosis skills for the ACS suite.
 
@@ -17,3 +17,4 @@ The [catalog](catalog/skill-set.json) lists discovered skills. [Third-party noti
 - [acs-resolving-merge-conflicts](skills/acs-resolving-merge-conflicts/SKILL.md)
 - [acs-review-code-quality](skills/acs-review-code-quality/SKILL.md)
 - [acs-triage](skills/acs-triage/SKILL.md)
+- [acs-verify-design-fidelity](skills/acs-verify-design-fidelity/SKILL.md)

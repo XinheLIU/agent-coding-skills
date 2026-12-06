@@ -105,6 +105,32 @@
       "expect": "no-trigger",
       "invocation": "automatic",
       "near_miss_of": "acs-create-readme"
+    },
+    {
+      "id": "trigger-09",
+      "q": "Audit context across every repository in our workspace and find records kept in the wrong repository.",
+      "expect": "trigger",
+      "invocation": "automatic"
+    },
+    {
+      "id": "trigger-10",
+      "q": "The same coding conventions are copied into three of our repositories and the workspace index no longer matches; reconcile them.",
+      "expect": "trigger",
+      "invocation": "automatic"
+    },
+    {
+      "id": "no-trigger-09",
+      "q": "Set up a home repository so one agent session can work across my five service repositories.",
+      "expect": "no-trigger",
+      "invocation": "automatic",
+      "near_miss_of": "acs-init-context"
+    },
+    {
+      "id": "no-trigger-10",
+      "q": "Declare the package boundaries of this monorepo so each package gets its own context routing.",
+      "expect": "no-trigger",
+      "invocation": "automatic",
+      "near_miss_of": "acs-init-context"
     }
   ]
 }

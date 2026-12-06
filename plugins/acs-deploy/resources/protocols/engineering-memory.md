@@ -1,20 +1,22 @@
 ---
 protocol: acs:engineering-memory
-version: 1.2.0
+version: 1.3.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/engineering-memory.md
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:58+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:27+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Engineering and Verification Context
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Use the [protocol](skill-declarations.md) for lifecycle, identity, relationships, freshness, and coordination. This contract defines Implementation, Testing, and Refactoring artifact roles. Requirements, tickets, proposed/accepted contracts and concise evidence are Persistent Changes. Execution steps, claims, scheduler state and raw logs are Working; delivery reports and DAGs are derived [Presenter](presenter.md) views. Resolve all run paths and the one recovery entry through configuration.
+
+**Placement across projects.** Tickets, evidence and technical decisions live in the project whose code they concern. A [cross-project change](context-placement.md#cross-project-changes) keeps its parent spec, criteria and ordering in the workspace and one child per project; verification evidence stays with the child whose code it verifies, and the parent records each child's verdict and revision. Coding conventions several projects follow live once in the workspace's `docs/conventions/`.
 
 ## Implementation
 

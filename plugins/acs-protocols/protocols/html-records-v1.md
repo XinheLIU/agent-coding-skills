@@ -1,16 +1,25 @@
 ---
-protocol: acs:html-records
+protocol: acs:html-records-v1
 version: 1.2.0
-status: stable
-canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/html-records.md
+status: deprecated
+canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/html-records-v1.md
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:09+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:23+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
-# HTML Record Format
+# HTML Record Format (Deprecated)
+
+**This protocol has been split into two protocols as of 2026-11-11:**
+
+- **[Canonical HTML Records](canonical-html-records.md)** (L2) - for product.html, prototype.html, and other retained domain artifacts
+- **[Presenter](presenter.md)** (L3) - for derived views, reports, and rebuilable HTML
+
+Please use the specific protocol for your use case. This file is retained for reference only.
+
+---
 
 Last updated: 2026-10-11
 
@@ -59,7 +68,7 @@ Targeted retrieval works only when records stay short:
 - One record per subject. Link to other records; do not copy them.
 - If a record is too long to read in one extract, link its evidence instead of inlining it.
 - Prefer a diagram, table or chip row to prose when it carries the same meaning. Give every diagram an adjacent one-sentence takeaway. Render graph diagrams as inline SVG when available. Otherwise keep their readable diagram source with a text explanation.
-- Write visible text to the [Writing rules](../skills-src/design/technical/acs-trace-requirements/references/visual-report.md#writing).
+- Write visible text to the [Writing rules](../resources/skills-src/authoring/references/visual-report.md#writing).
 
 Collapsing content does not reduce agent context, because agents find the relevant records before they read. Format the source for targeted patches, with one record per readable block.
 
@@ -70,4 +79,4 @@ Section tags do not give concurrency control. Serialize writes to each shared fi
 1. Immediately before you apply a patch, reread its target and the premises it references. If they changed, reconcile first.
 2. Never overwrite a shared file from a stale whole-document snapshot. Keep unrelated fields, user edits, IDs and layout.
 3. Update the visible `Last updated` dates on changed records and on the document. Set the document's `generated` and `source-revision` meta tags to match. A document written before this rule gets the tags on its next write.
-4. Run the [validator](../skills-src/authoring/scripts/validate-report-html.py) with `--version-only`. Fix every error.
+4. Run the [validator](../resources/skills-src/authoring/scripts/validate-report-html.py) with `--version-only`. Fix every error.

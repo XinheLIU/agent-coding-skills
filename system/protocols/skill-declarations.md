@@ -1,13 +1,13 @@
 ---
 protocol: acs:skill-declarations
-version: 1.5.0
+version: 1.6.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/skill-declarations.md
 ---
 
 # Shared Context Protocol
 
-Last updated: 2026-11-11
+Last updated: 2026-12-05
 
 This is the suite's canonical lifecycle, identity, ownership, and handoff contract. Domain contracts specialize artifact meaning; workflows coordinate execution. It applies to standalone skills as well as composed workflows.
 
@@ -36,6 +36,8 @@ Classify records by ownership and future use, never by file extension or directo
 
 Location does not establish class in either direction. A tracked execution plan, task breakdown, or dispatch checklist outside the work root is Working Memory that was misfiled, and retention applies to it; a canonical ticket or spec inside a work root remains Persistent Changes.
 
+Placement is a separate attribute. [Context placement](context-placement.md) decides which root holds a record — a run, a project, or a workspace that several projects share — by the narrowest root containing every reader expected to rely on it. Placement never changes class: a decision placed in a workspace is still Persistent Changes, and Working Memory stays Working in any work root.
+
 The [Presenter](presenter.md) organizes Human Review Views from referenced records. Reports, HTML companions, roadmaps and code indexes are derived views, not a third memory or independent fact source. A view may show explicitly labelled Working information; every unique domain conclusion needed for review or later work must first reach Persistent Memory. Rebuild views from declared sources; validate generated indexes against code. A reviewed view retained as decision evidence belongs to Persistent history, not another current source.
 
 Keep established HTML and Markdown formats; no synchronized Markdown twin of canonical HTML is required. `Last updated` is documentation metadata, not proof of freshness.
@@ -46,8 +48,8 @@ Keep established HTML and Markdown formats; no synchronized Markdown twin of can
 
 | Memory | Allowed roots | Detection |
 |--------|---------------|-----------|
-| Working | `.scratch/`, `<work-root>/<run-id>/`, explicitly configured working directories | Gitignored, removed after retention window |
-| Persistent | `docs/`, `system/`, root-level project files, explicitly configured canonical homes | Version-controlled, retained per domain rules |
+| Working | `.scratch/`, `<work-root>/<run-id>/`, explicitly configured working directories — under the project or workspace root that owns the run | Gitignored, removed after retention window |
+| Persistent | `docs/`, `system/`, root-level project files, explicitly configured canonical homes — at a project root, or at the workspace root for records several projects rely on | Version-controlled, retained per domain rules |
 | Presenter | Derived into `.scratch/presenter/`, `docs/changes/<id>/*.html` (dated or `view-kind="living"`), any path marked `view-kind` | Rebuildable from declared sources |
 
 ### Cross-boundary reference rules
@@ -64,6 +66,8 @@ Keep established HTML and Markdown formats; no synchronized Markdown twin of can
 
 **Any → Presenter:** Links to presenter views are informational only (for human reading). Never make presenter output a required input; always link canonical sources.
 
+**Across roots:** A project record and a workspace record may reference each other with a qualified reference and consumed revision under [references across roots](context-placement.md#references-across-roots). A project never stores a copy of another root's record. The rules above hold across roots unchanged; Persistent → Working stays prohibited.
+
 ### Misfiling detection
 
 Indicators a record is misfiled:
@@ -78,7 +82,12 @@ Indicators a record is misfiled:
 - Canonical spec in working directory referenced by downstream skills
 - Product/design HTML record in .scratch/ that tracks link to
 
-**Correction:** Reclassify immediately, update references, record the repair reason.
+**Misplaced across roots** (when a workspace is configured):
+- The same convention, glossary term or decision copied into several projects (one workspace record, referenced)
+- A workspace record that only one project relies on
+- A cross-project change whose status lives in a project's child record instead of the workspace parent
+
+**Correction:** Reclassify immediately, update references, record the repair reason. A misplaced record is relocated, not reclassified; see [relocation](context-placement.md#relocation).
 
 ## Wiki link syntax
 
@@ -107,14 +116,14 @@ In agent-facing Markdown files (specs, tickets, ADRs, design docs, .scratch/ sta
 
 ## Repository configuration and resolution
 
-`docs/agents/memory.md` records existing tracker locations, the work root, one run recovery entry, active-change selection, domain paths, product identity, and optional index commands. Defaults apply only when a home is not already established:
+`docs/agents/memory.md` records existing tracker locations, the work root, one run recovery entry, active-change selection, domain paths, product identity, optional index commands, and — when the project belongs to a workspace — a `Workspace` pointer. Every placement root keeps its own; paths in it and in skills are relative to the resolved project root. Defaults apply only when a home is not already established:
 
 - Durable local changes: tracked `docs/changes/<change-id>/`.
 - Working Memory: `<work-root>/<run-id>/`, default `.scratch/<run-id>/`. Preserve an existing effort/run ID.
 - Recovery entry: `<work-root>/<run-id>/state.md` unless one existing entry (including JSON) is explicitly configured. Exactly one entry owns the next action, blockers and canonical references. Internal `execution.json` is linked from that entry and cannot become a second independent next-action or ticket-status source.
 - Product: `docs/product/<product-slug>/product.html`.
 
-The coordinator resolves explicit user references first, then memory configuration and active-state pointers, then an unambiguous branch mapping. A branch or directory name never replaces an existing ticket ID. Ask when multiple candidates remain. Without configuration, read-only work can use supplied sources; use unambiguous existing homes or these defaults for authorized persistence, and use `acs-init-context` when routing remains ambiguous.
+The coordinator first resolves the project and any workspace under [placement resolution](context-placement.md#resolution). Within that project it resolves explicit user references first, then memory configuration and active-state pointers, then an unambiguous branch mapping. A branch or directory name never replaces an existing ticket ID. Ask when multiple candidates remain. Without configuration, read-only work can use supplied sources; use unambiguous existing homes or these defaults for authorized persistence, and use `acs-init-context` when routing remains ambiguous.
 
 For a cold session: resolve change/task identity and canonical status; read the configured recovery entry's next action if present; load only the required and relevant optional records declared by the skill, including their evidence and active review findings. Absence of a prior skill's output does not require rerunning a pipeline when the substantive answer already exists. Missing substantive input blocks only dependent work.
 
@@ -211,7 +220,7 @@ Skills may be owners, record-level contributors, consumers, or transient operati
 
 Load [Product](product-memory.md), [Design](design-memory.md), [engineering and verification](engineering-memory.md), or [Operations](operations-memory.md) detail only for the affected domain.
 
-See [layer-model](layer-model.md) for the three-layer conceptual overlay on these domains: Product Layer (产品层), Business Layer (业务层), and Engineering Foundation Layer (工程底座层).
+See [layer-model](layer-model.md) for the concern-layer overlay on these domains: Product Layer (产品层), Business Layer (业务层), and Engineering Foundation Layer (工程底座层).
 
 ## Handoff envelope
 
@@ -274,13 +283,13 @@ Claims are exclusive Working Memory records referencing canonical task identity 
 
 Before removing Working Memory:
 
-1. Establish the run's state from repository/tracker evidence. A tag, release, or merged commit naming the effort establishes completion, as does the effort's target structure being present at the paths it states; a document's own checklist establishes nothing, because an unchecked box in a shipped effort shows the checklist was abandoned, not the work. Working Memory untouched longer than the configured retention window — default 14 days, measured by the last commit touching it, never by a `Last updated` line — is presumed abandoned and may be removed after explicit user confirmation, whether or not the run completed. Age authorizes that decision; it does not waive step 4. Active recovery points and drafts inside the window remain available.
-2. Retain the canonical ticket/spec, proposals required for review or future work, accepted designs/contracts, version-scoped review decisions with retrievable reviewed content, consequential rationale, compact verification summary (criteria, revision, environment, failures and omissions), and release references in Persistent Changes. Abandoned changes retain the reason and unverified scope.
+1. Establish the run's state from repository/tracker evidence. A tag, release, or merged commit naming the effort establishes completion, as does the effort's target structure being present at the paths it states; a document's own checklist establishes nothing, because an unchecked box in a shipped effort shows the checklist was abandoned, not the work. Working Memory untouched longer than the configured retention window — default 14 days, measured by the last commit touching it, never by a `Last updated` line — is presumed abandoned and may be removed after explicit user confirmation, whether or not the run completed. For gitignored or untracked Working Memory (e.g. `.scratch/`), where no commit touches the files, retention is measured from the latest file mtime instead. Age authorizes that decision; it does not waive step 4. Active recovery points and drafts inside the window remain available.
+2. Retain the canonical ticket/spec, proposals required for review or future work, accepted designs/contracts, version-scoped review decisions with retrievable reviewed content, consequential rationale, a minimal verification summary — criteria, revision, environment, failures and omissions — and release references in Persistent Changes. Abandoned changes retain the reason and unverified scope.
 3. Reconcile current behavior, architecture, design rules, and operational state with evidence; preserve history in change records/ADRs. Do not present planned behavior as current.
-4. Verify all essential references without the run directory, including reviewed content, necessary visual assets and accepted design rationale. Move unique required evidence before removing raw outputs; references to unavailable logs are insufficient.
+4. Verify all essential references without the run directory, including reviewed content, necessary visual assets and accepted design rationale. Move unique required evidence before removing raw outputs; references to unavailable logs are insufficient. For each evidence row, record its "referenced by" list — every living tracked document (runbook, ADR, contract, change record) that links to or cites it. If the list is empty, the default disposition is `COMPACT`, not `OK`; the operator may retain the full transcript only by naming the living record that makes it necessary. The reference scan is a lightweight grep of the evidence directory name or task ID across tracked Markdown files.
 5. Remove only reconciled execution plans, scratch, claims, temporary excerpts, raw outputs, and session handoffs, and repair routing.
 
-Retention keeps the why and drops the how. Code, tests, configuration and the shipped diff establish how and what; an execution plan's step sequence, task assignment, file manifest and effort estimates are reconstructible from them and are not retained. Rationale is not reconstructible: a completed effort's consequential rationale becomes an ADR under Persistent Changes plus one summary line in the changelog linked to its release reference, after which the plan, checklist and task-breakdown documents are removed. Write one ADR per decision, not one per document — an ADR that compacts a document's contents recreates that document under a new name. Rejected alternatives, deliberate non-goals, and the compact verification summary survive with the rationale: absent behavior and skipped checks leave no trace in code, so a future reader would otherwise re-propose exactly what was rejected.
+Retention keeps the why and drops the how. Code, tests, configuration and the shipped diff establish how and what; an execution plan's step sequence, task assignment, file manifest and effort estimates are reconstructible from them and are not retained. Rationale is not reconstructible: a completed effort's consequential rationale becomes an ADR under Persistent Changes plus one summary line in the changelog linked to its release reference, after which the plan, checklist and task-breakdown documents are removed. Write one ADR per decision, not one per document — an ADR that compacts a document's contents recreates that document under a new name. Rejected alternatives, deliberate non-goals, and the minimal verification summary survive with the rationale: absent behavior and skipped checks leave no trace in code, so a future reader would otherwise re-propose exactly what was rejected.
 
 Completion compacts Persistent Changes; it does not delete requirements, accepted decisions, or final evidence by default. An archive is optional under repository retention rules. Do not promote an execution transcript wholesale. Preserve user-authored content, update Markdown dates and HTML record dates, and never store secrets or unnecessary personal data in shared context.
 

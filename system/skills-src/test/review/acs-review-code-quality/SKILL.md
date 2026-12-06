@@ -3,7 +3,9 @@ name: acs-review-code-quality
 description: Use when code or a PR needs production-readiness review, spec or standards checks, or investigation of open architecture findings.
 ---
 
-Last updated: 2026-10-23
+# Code Quality Review
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -18,8 +20,6 @@ context:
 ```
 
 [Shared semantics](../../../../docs/shared-semantics.md#execution)
-
-# Code Quality Review
 
 ## Procedure
 

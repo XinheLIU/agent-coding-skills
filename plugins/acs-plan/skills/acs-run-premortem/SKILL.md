@@ -4,14 +4,14 @@ description: Stress-test a plan by assuming it has already failed. Use when the 
 disable-model-invocation: true
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:51+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:24+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Pre-Mortem Analysis
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -170,7 +170,7 @@ A proposed pivot or scope cut stays a proposal. Record user-authorized changes w
 - The document's `generated` and `source-revision` meta tags match its visible date and revision; run the [validator](../../resources/skills-src/authoring/scripts/validate-report-html.py) with `--version-only` and fix every error.
 - Run `python3 scripts/validate-product-memory.py <file>` when available; fix errors before reporting.
 
-## What This Skill Does NOT Do
+## Boundaries
 
 - **Does not scope the MVP** — it stress-tests a plan, it does not create one
 - **Does not validate demand** — it assumes failure, it does not grade evidence

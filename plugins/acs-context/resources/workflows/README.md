@@ -1,14 +1,14 @@
 ---
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:02+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:29+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Workflows
 
-Last updated: 2026-10-23
+Last updated: 2026-11-12
 
 Workflows compose skills around the [shared memory protocol](../protocols/skill-declarations.md). Skills provide focused behavior; workflows own sequencing, approval gates, and state transitions.
 
@@ -25,6 +25,8 @@ Choose the route for the task, not every lifecycle phase for every change.
 ### Declare before the first skill
 
 Before invoking the first skill in a new run, the coordinator says the tier and reason out loud so the user can override the selection, and records them in the single configured recovery entry (default `<work-root>/<run-id>/state.md`). Include the current stage, its approval reference or `pending`, and model class/sensor cadence. For example: “Rigor tier: Bounded — this changes one existing CLI flag; I’ll present the short design here.” This is a declaration, not an extra permission gate. Existing explicit approval for that design and implementation remains valid.
+
+After the declaration, apply the [context currency check](../protocols/context-coordination.md#context-currency-check) before dispatching the declared domain skill: verify that a routing index exists, that the last successful sync is within the retention window, and that corpus growth has not exceeded the configured threshold. When any condition fails, dispatch `acs-init-context` or `acs-sync-context` (Fast mode) first. The check runs once per session and does not block every skill invocation.
 
 On resume, read this entry before dispatching a skill. If an older run has no tier, classify and record it before continuing. Use Bounded by default for a well-scoped existing flow; choose Spike for a throwaway question and Architectural for structural work. When uncertain between two tiers, take the higher one.
 

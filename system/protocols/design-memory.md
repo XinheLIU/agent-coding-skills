@@ -1,13 +1,13 @@
 ---
 protocol: acs:design-memory
-version: 1.3.0
+version: 1.4.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/design-memory.md
 ---
 
 # Design Memory Contract
 
-Last updated: 2026-09-29
+Last updated: 2026-12-05
 
 Design skills contribute to one shared design understanding. A skill owns its reasoning method, not the understanding itself. Read this contract before reading or updating design memory. It also applies when a skill runs standalone.
 
@@ -30,6 +30,8 @@ Shared design understanding is three durable documents, answering three differen
 | **What** | `docs/design/prototype.html` | The canonical prototype: rendered structure and visuals per surface, all five states switchable, fidelity and lock markers, links back to the why. | The pipeline stage whose gate the change passed through. |
 
 A reader who opens these three files knows what the product is for, what its design rules are, and what the design actually looks like — without reconstructing any effort's working files. Separately linked accepted contracts and consequential decisions are also durable. Unreferenced drafts and raw experiments remain Working; preserve rejected or proposed variants when review history or future work needs them, including the exact reviewed content and necessary assets.
+
+**Placement across projects.** `DESIGN.md`, the canonical prototype and component records stay in the project that ships the surface. Tokens or a component library that several projects share have one source — the project that ships them, or the workspace when none does. Each consuming `DESIGN.md` cites that source with a consumed revision and holds the rules specific to its project; a visual value traces to `DESIGN.md` or to the shared source it cites. When tools need the shared tokens inline, the frontmatter may carry them as a pinned copy labelled with source and revision, refreshed rather than edited. A changed shared source marks each citing design `needs review`. See [context placement](context-placement.md#placement-table).
 
 ## The technical record
 

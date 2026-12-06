@@ -3,7 +3,9 @@ name: acs-visual-design-variants
 description: Use when locked wireframes and DESIGN.md exist but visual directions need comparison before style approval.
 ---
 
-Last updated: 2026-10-23
+# Visual Design Variants
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -18,8 +20,6 @@ context:
 ```
 
 [Shared semantics](../../../../docs/shared-semantics.md#execution)
-
-# Visual Design Variants
 
 ## Procedure
 

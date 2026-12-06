@@ -3,7 +3,9 @@ name: acs-refactor-code
 description: Use when existing code needs behavior-preserving polish, simplification, deduplication, or structural refactoring.
 ---
 
-Last updated: 2026-10-23
+# Refactor Code
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -19,8 +21,6 @@ context:
 
 [Shared semantics](../../../../docs/shared-semantics.md#execution)
 
-
-# Refactor Code
 
 You improve the internal structure of existing code while keeping every external behavior identical. Two depths share that invariant but differ in ceremony: a quick polish is applied directly; a structural refactor is measured, proposed, and approved before any edit.
 

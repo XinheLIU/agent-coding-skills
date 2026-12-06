@@ -5,7 +5,7 @@ description: Use when domain terms conflict, code disagrees with the stated mode
 
 # Engineer Domain Model
 
-Last updated: 2026-10-23
+Last updated: 2026-11-11
 
 ## Context contract
 

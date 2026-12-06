@@ -3,14 +3,14 @@ name: acs-translate-agent-context
 description: Use when agent instructions, skills, hooks, roles, or context need migration or behavioral parity across runtimes.
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:00+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:28+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Translate Agent Context
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -53,7 +53,7 @@ translating the mechanism into the target's native form.
 
 Confirm source runtime, target runtimes, and the behaviors that must remain available. Load [`references/agent-surface.md`](references/agent-surface.md), then inventory every relevant instruction file, scoped rule, skill, command, hook, role prompt, script, and runtime config.
 
-For each surface record its path, consumer, load mechanism, behavior, canonical content owner, and target-runtime requirement. Inventory is complete when every discovered surface is either in the translation map or explicitly runtime-specific by intent.
+In a workspace, inventory the workspace root and each project separately; an instruction or skill several projects rely on has one canonical home in the workspace under [context placement](../../resources/protocols/context-placement.md#placement-table), and project bindings point at it. For each surface record its path, consumer, load mechanism, behavior, canonical content owner, and target-runtime requirement. Inventory is complete when every discovered surface is either in the translation map or explicitly runtime-specific by intent.
 
 ## 3. Map mechanisms
 
@@ -74,7 +74,7 @@ Approval is complete when each non-equivalent row and destructive disposition ha
 
 ## 5. Apply destination first
 
-Create or update canonical neutral content, then target-runtime bindings, then concise routing pointers in `AGENTS.md` or the runtime's native index. Preserve existing target content and resolve collisions deliberately.
+Create or update canonical neutral content, then target-runtime bindings, then concise routing pointers in `AGENTS.md` or the runtime's native index. Preserve existing target content and resolve collisions deliberately. A runtime's own instruction file at any root — workspace or project — is a symlink to that root's `AGENTS.md` where the platform supports one, otherwise a one-line pointer.
 
 For shared skill directories, populate and verify the canonical target before replacing discovery paths with symlinks. For orchestrators, implement the approved runtime control flow while keeping the shared contract and role content outside that binding.
 

@@ -1,22 +1,24 @@
 ---
 protocol: acs:layer-model
-version: 1.0.0
+version: 1.0.1
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/layer-model.md
 ---
 
-# Three-Layer Conceptual Model
+# Three-Layer Concern Model
 
-Last updated: 2026-11-11
+Last updated: 2026-12-05
 
 ## Purpose
 
-This protocol defines a three-layer conceptual model that clarifies where product concerns end and engineering concerns begin. It **overlays** the existing [domain ownership](skill-declarations.md#domain-ownership) table and [lifecycle phases](../workflows/README.md) without replacing them.
+This protocol defines three concern layers that clarify where product concerns end and engineering concerns begin. It **overlays** the existing [domain ownership](skill-declarations.md#domain-ownership) table and [lifecycle phases](../workflows/README.md) without replacing them.
 
 The model provides vocabulary and conceptual boundaries that help distinguish:
 - What capabilities exist vs. how they're delivered vs. how they're built
 - Product decisions vs. business design vs. engineering implementation
 - When to hand off between different kinds of work
+
+These are concern layers: they classify the kind of work a decision is. They are not the context layers (`agent`, `record`, `human`, `derived`, `private`) or the placements (`run`, `project`, `workspace`) of [the context placement protocol](context-placement.md), which decide what role a document plays and which repository holds it.
 
 ## The Three Layers
 
@@ -60,7 +62,7 @@ The model provides vocabulary and conceptual boundaries that help distinguish:
 
 **Artifacts:**
 - Requirements: `docs/changes/<change-id>/spec.md` — functional requirements, testable criteria
-- UX Design: `DESIGN.md` (design tokens), `docs/design/ux-design.html` (prototype with flows, states)
+- UX Design: `DESIGN.md` (design tokens), `docs/design/prototype.html` (prototype with flows, states)
 - Technical Design: `docs/design/technical-design.md` (ARC/MOD/CON/TST/TRC sections)
 - Decisions: `docs/changes/<change-id>/decisions/*.md`, `docs/adr/*.md` — ADRs with rationale
 

@@ -152,7 +152,7 @@ class CoordinationKernelTests(unittest.TestCase):
         cli.write_bytes(CLI.read_bytes())
         for size, expected in ((260, True), (300, False)):
             skill.write_text("---\nname: acs-example\ndescription: Use when " + "x" * (size - 9)
-                             + "\n---\n\n```yaml\ncontext:\n" + "".join(
+                             + "\n---\n\n# Example\n\nLast updated: 2026-12-05\n\n## Context contract\n\n```yaml\ncontext:\n" + "".join(
                                  f"  {field}: []\n" for field in
                                  ("requires", "retrieves", "produces", "updates", "invalidates", "handoff_to")
                              ) + "```\n")

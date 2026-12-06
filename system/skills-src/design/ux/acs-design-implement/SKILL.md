@@ -3,7 +3,9 @@ name: acs-design-implement
 description: Use when an approved styled prototype and DESIGN.md are ready for production implementation.
 ---
 
-Last updated: 2026-10-23
+# Design Implementation
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -18,8 +20,6 @@ context:
 ```
 
 [Shared semantics](../../../../docs/shared-semantics.md#execution)
-
-# Design Implementation
 
 ## Procedure
 

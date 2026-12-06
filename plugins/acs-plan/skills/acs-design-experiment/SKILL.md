@@ -4,14 +4,14 @@ description: Design a bounded experiment to resolve a named, falsifiable uncerta
 disable-model-invocation: true
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:50+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:24+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Design Experiment
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -39,11 +39,16 @@ This skill requires explicit invocation with two inputs:
 
 Without both, surface the gap and stop. Vague uncertainty does not produce a useful experiment.
 
-## Boundary
+## Boundaries
 
 Design one experiment to answer one question. Do not define the product, scope multiple assumptions at once, or minimize the product as a side effect. The product's target experience lives in `acs-shape-solution`; commitments live in `acs-define-outcomes`.
 
 A disposable experiment is acceptable. The experiment's scope never automatically becomes the product's scope.
+
+- **Does not define the product** — the solution shape stays in `acs-shape-solution`
+- **Does not commit scope** — commitments belong in `acs-define-outcomes`
+- **Does not replace demand validation** — for general demand uncertainty, use `acs-validate-demand`
+- **Does not minimize the product to experiment size** — the target product and the experiment are separate
 
 ## Workflow
 
@@ -138,10 +143,3 @@ Record the design and outcome in `discovery.html` as an experiment record linked
 - `Last updated` dates are current on changed records and the document.
 - The document's `generated` and `source-revision` meta tags match its visible date and revision; run the [validator](../../resources/skills-src/authoring/scripts/validate-report-html.py) with `--version-only` and fix every error.
 - Run `python3 scripts/validate-product-memory.py <file>` when available; fix errors before reporting.
-
-## What This Skill Does NOT Do
-
-- **Does not define the product** — the solution shape stays in `acs-shape-solution`
-- **Does not commit scope** — commitments belong in `acs-define-outcomes`
-- **Does not replace demand validation** — for general demand uncertainty, use `acs-validate-demand`
-- **Does not minimize the product to experiment size** — the target product and the experiment are separate

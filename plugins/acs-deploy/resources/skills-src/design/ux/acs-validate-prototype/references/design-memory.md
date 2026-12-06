@@ -1,18 +1,18 @@
 ---
 protocol: acs:design-memory
-version: 1.3.0
+version: 1.4.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/design-memory.md
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:58+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:27+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Design Memory Contract
 
-Last updated: 2026-09-29
+Last updated: 2026-12-05
 
 Design skills contribute to one shared design understanding. A skill owns its reasoning method, not the understanding itself. Read this contract before reading or updating design memory. It also applies when a skill runs standalone.
 
@@ -35,6 +35,8 @@ Shared design understanding is three durable documents, answering three differen
 | **What** | `docs/design/prototype.html` | The canonical prototype: rendered structure and visuals per surface, all five states switchable, fidelity and lock markers, links back to the why. | The pipeline stage whose gate the change passed through. |
 
 A reader who opens these three files knows what the product is for, what its design rules are, and what the design actually looks like — without reconstructing any effort's working files. Separately linked accepted contracts and consequential decisions are also durable. Unreferenced drafts and raw experiments remain Working; preserve rejected or proposed variants when review history or future work needs them, including the exact reviewed content and necessary assets.
+
+**Placement across projects.** `DESIGN.md`, the canonical prototype and component records stay in the project that ships the surface. Tokens or a component library that several projects share have one source — the project that ships them, or the workspace when none does. Each consuming `DESIGN.md` cites that source with a consumed revision and holds the rules specific to its project; a visual value traces to `DESIGN.md` or to the shared source it cites. When tools need the shared tokens inline, the frontmatter may carry them as a pinned copy labelled with source and revision, refreshed rather than edited. A changed shared source marks each citing design `needs review`. See [context placement](../../../../../protocols/context-placement.md#placement-table).
 
 ## The technical record
 
@@ -64,7 +66,7 @@ MECE guides the boundary, not a hard constraint: a fact needed after the effort 
 
 ## The canonical prototype
 
-`docs/design/prototype.html` is one self-contained, git-tracked HTML document under the [HTML record format](../../../../../protocols/html-records.md); its stable identity, self-containment, and closed-attribute discipline (including `data-attr-reason`) come from that format. Design-specific vocabulary:
+`docs/design/prototype.html` is one self-contained, git-tracked HTML document under the [Canonical HTML record format](../../../../../protocols/canonical-html-records.md); its stable identity, self-containment, and closed-attribute discipline (including `data-attr-reason`) come from that format. Design-specific vocabulary:
 
 - **One `<section>` per surface** (a screen, page, or self-contained component), carrying:
   - `data-surface="<kebab-slug>"` — stable identity, preserved across edits

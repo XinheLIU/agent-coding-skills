@@ -21,6 +21,10 @@
     {
       "id": "acs-triage",
       "path": "skills/acs-triage/SKILL.md"
+    },
+    {
+      "id": "acs-verify-design-fidelity",
+      "path": "skills/acs-verify-design-fidelity/SKILL.md"
     }
   ]
 }

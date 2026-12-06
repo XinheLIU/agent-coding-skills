@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Define Outcomes
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -36,7 +36,7 @@ Read current capabilities and their evidence, proposed solution capabilities and
 
 Follow read–match–enrich–verify: create only missing records, preserve other contributions, link related evidence and questions, and return record anchors to the coordinator. If invoked standalone, use supplied context and create useful partial memory; an absent prior artifact is not an absent answer. Missing substantive prerequisites remain explicit questions, not invented facts. Existing authorization governs decisions.
 
-## Boundary
+## Boundaries
 
 Define intended behavior, how deep each capability goes, and what would prove it works. Do not review architecture, specify implementation, or write tasks.
 
@@ -45,6 +45,13 @@ Scope holds two decisions and this skill owns one of them. *Whether and how deep
 For existing products, require source-backed evidence of the affected current behavior before defining a delta. Reuse supplied or shared baseline evidence; route missing behavior inspection to `acs-map-current-product`.
 
 When improvement value is disputed, preserve the unresolved question and route to `acs-validate-demand` before treating the change as validated.
+
+- **Does not validate demand** — it defines outcomes for a solution already judged worth building
+- **Does not shape the solution** — `acs-shape-solution` produces the target experience; this skill commits it
+- **Does not locate the solution in scope space** — `acs-shape-solution` resolves scenario, product form, and data availability before capabilities can be judged
+- **Does not define delivery sequencing** — build order and release proposals belong downstream; this skill fixes what is committed and how deep, not when it ships
+- **Does not write the PRD** — it produces outcome contracts; `acs-write-prd` consolidates them
+- **Does not run experiments** — use `acs-design-experiment` to resolve specific uncertainties cheaply
 
 ## Workflow
 
@@ -221,12 +228,3 @@ Do not create a second capability inventory or overwrite unrelated decisions. Pr
 - The commitment set passes the one-sentence test without an "and also".
 - ADDED / MODIFIED / REMOVED rows (for existing products) cite source evidence.
 - Excluded and deferred items are explicit enough for `acs-write-prd` and `spec` to preserve.
-
-## What This Skill Does NOT Do
-
-- **Does not validate demand** — it defines outcomes for a solution already judged worth building
-- **Does not shape the solution** — `acs-shape-solution` produces the target experience; this skill commits it
-- **Does not locate the solution in scope space** — `acs-shape-solution` resolves scenario, product form, and data availability before capabilities can be judged
-- **Does not define delivery sequencing** — build order and release proposals belong downstream; this skill fixes what is committed and how deep, not when it ships
-- **Does not write the PRD** — it produces outcome contracts; `acs-write-prd` consolidates them
-- **Does not run experiments** — use `acs-design-experiment` to resolve specific uncertainties cheaply

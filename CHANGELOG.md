@@ -1,8 +1,42 @@
 # Changelog
 
-Last updated: 2026-11-11
+Last updated: 2026-12-05
 
 ## Unreleased
+
+### Context placement across repositories
+
+Skills can now work across several repositories through a home repository, and across declared monorepo boundaries, because a new [context placement contract](system/protocols/context-placement.md) decides whether each record belongs to a run, a project, or the shared workspace ([ADR 0006](docs/adr/0006-context-placement-across-repositories.md)).
+
+- `acs-init-context` gains a workspace mode ([workspace setup](system/skills-src/context/acs-init-context/references/workspace-setup.md)); `acs-sync-context` gains a Workspace census with per-root accounting and the `RELOCATE` disposition.
+- Context layers (`agent`, `record`, `human`, `derived`, `private`) are read from the existing classification; new reason codes `tooling` and `private`.
+- `scripts/acs-coordination.py placement <path>` resolves workspace and project pointers and exits nonzero on drift.
+- Every skill now opens with frontmatter, H1, `Last updated`, then `## Context contract`, enforced by `validate_suite.py`; boundary headings use `## Boundaries`; stale `ux-design.html` and deprecated workflow links are gone.
+- Protocol versions: skill-declarations 1.6.0, context-coordination 1.5.0, product-memory 1.3.0, design-memory 1.4.0, engineering-memory 1.3.0, operations-memory 1.3.0, layer-model 1.0.1 (retitled Three-Layer Concern Model).
+
+### Context Presenter views (Phase 1)
+
+Added HTML output generation for Context skills to improve visibility and review:
+
+**acs-init-context enhancements:**
+- Added HTML companion view generation after configuration confirmation (step 3)
+- New template: `system/skills-src/context/acs-init-context/references/context-setup-template.html`
+- Output: `<work-root>/<effort>/context-setup-YYYY-MM-DD.html` - shows configuration table, files to create, verification commands
+- Follows visual-report.md contract with required meta tags
+
+**acs-sync-context enhancements:**
+- Changed rule: Full mode always generates HTML companion (removed "only when > 30 rows" limit)
+- New template: `system/skills-src/context/acs-sync-context/references/context-sync-template.html`
+- Output: `<work-root>/<effort>/context-sync-YYYY-MM-DD.html` - shows census, disposition groups, ADR extraction mapping
+- Updated document-census.md and SKILL.md step 8
+
+**Context status dashboard:**
+- New script: `scripts/generate-context-status.py`
+- Output: `.scratch/presenter/context-status.html` (living view)
+- Shows: current configuration, active runs, recent syncs, warnings (over retention, config drift)
+- Integrated with `generate-presenter.py --all`
+
+All HTML outputs include `<meta name="generated">` and `<meta name="source-revision">` tags per presenter.md v1.4.0.
 
 ### Memory protocol v1.5.0 enhancements
 

@@ -5,7 +5,7 @@ description: Use when one implementation ticket has acceptance criteria and prer
 
 # TDD Execution
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -22,7 +22,7 @@ context:
 [Shared semantics](../../../docs/shared-semantics.md#execution)
 
 
-Every changed behavior gets a meaningful failing test before its implementation. The dispatching [`acs-implement`](../acs-implement/SKILL.md) run acts as coordinator: it supplies the canonical ticket, criteria, accepted contracts, relevant failure history, code baseline, prerequisite evidence, and environment, and it owns scheduling, claims, and merges. Invoked standalone, the active agent plays that role under [delivery](../../../workflows/feature-delivery.md) and [engineering context](../../../protocols/engineering-memory.md).
+Every changed behavior gets a meaningful failing test before its implementation. The dispatching [`acs-implement`](../acs-implement/SKILL.md) run acts as coordinator: it supplies the canonical ticket, criteria, accepted contracts, relevant failure history, code baseline, prerequisite evidence, and environment, and it owns scheduling, claims, and merges. Invoked standalone, the active agent plays that role under [delivery](../../../workflows/build.md) and [engineering context](../../../protocols/engineering-memory.md).
 
 ## Prepare the behavior slice
 

@@ -1,14 +1,14 @@
 ---
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:56+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:26+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Design · UX
 
-Last updated: 2026-09-25
+Last updated: 2026-12-05
 
 How the UX design system in this repo is designed: the internal pipeline of stage skills, the six-layer model of external capabilities they dispatch to, and the contract between the two. For the detailed external-tool catalog — every tool, comparison tables, and workflow recipes — see [`external-skills.md`](external-skills.md). For step-by-step procedures, see [`workflows/design.md`](../../../workflows/design.md).
 
@@ -20,7 +20,7 @@ UX design turns PRD intent into implemented components. Shared design understand
 | --- | --- | --- |
 | **Why** | `product.html` (product docs) | Personas, capabilities, journeys — owned by product skills; inferable from the repo via `acs-map-current-product` |
 | **How** | `DESIGN.md` (project root) | Design authority: tokens in YAML frontmatter + prose rationale |
-| **What** | `docs/design/ux-design.html` | The canonical design doc: per-surface sections, five switchable states, fidelity and lock markers |
+| **What** | `docs/design/prototype.html` | The canonical design doc: per-surface sections, five switchable states, fidelity and lock markers |
 
 The internal skills own design reasoning, acceptance gates, fidelity markers, and validation. The coordinator binds optional design work — taste, knowledge lookups, visual production, polish — to whatever external tools are installed. Every stage has a native fallback, so the pipeline is complete with zero external tools installed and strictly better with them.
 
@@ -40,7 +40,7 @@ flowchart LR
     end
 
     subgraph PROTOHTML["Canonical design doc — the WHAT"]
-        IXD[acs-design-interaction-flow] -->|locks structure| SEC[("docs/design/ux-design.html")]
+        IXD[acs-design-interaction-flow] -->|locks structure| SEC[("docs/design/prototype.html")]
         VDV[acs-visual-design-variants] -->|merges styled| SEC
         IMPL[acs-design-implement] -->|marks implemented| SEC
     end
@@ -60,7 +60,7 @@ Solid edges are the sequence; dashed edges are reads and returns, not stages. Ev
 | --- | --- | --- | --- | --- |
 | `acs-design-context` | Decide where design authority comes from | No `DESIGN.md` yet, a legacy `system.md` to migrate, or a reference site/brand to import | PRD Part 1, existing sources → root `DESIGN.md` | Approval before write |
 | `acs-design-system-create` | From-scratch fallback when there is nothing to adopt | Called directly, or via `acs-design-context` when the user picks the native path | PRD Part 1 → root `DESIGN.md` + preview HTML | Approval before write |
-| `acs-design-interaction-flow` | Define HOW users interact before HOW it looks | New feature with unclear flows; requirements settled | specs/<spec>.md → wireframe sections in `ux-design.html` (locked at approval) + working exploration in `<work-root>/<effort>/interaction/` | Structure locks at approval |
+| `acs-design-interaction-flow` | Define HOW users interact before HOW it looks | New feature with unclear flows; requirements settled | specs/<spec>.md → wireframe sections in `prototype.html` (locked at approval) + working exploration in `<work-root>/<effort>/interaction/` | Structure locks at approval |
 | `acs-visual-design-variants` | Explore 3 genuinely different visual directions on locked structure | Locked wireframe sections exist, `DESIGN.md` exists | Locked sections + `DESIGN.md` → variant HTMLs (working), winner merged into the section (`wireframe → styled`) | Approved variant merges |
 | `acs-design-implement` | Convert the styled section into production code | A `styled` locked section exists | Styled section + `DESIGN.md` → component source + `docs/design/components/<name>.md` + section marked `implemented` | Review pass before done |
 
@@ -127,7 +127,7 @@ The [coordinator](../../../protocols/context-coordination.md) owns capability di
 
 The reconciliation rules, enforced by every stage:
 
-- **Pipeline skills own canonical paths.** External output lands where the stage says it lands (e.g. `visual/variants/variant-{a,b,c}.html` with the state switcher intact); only the stage's approval gate merges anything into `docs/design/ux-design.html`.
+- **Pipeline skills own canonical paths.** External output lands where the stage says it lands (e.g. `visual/variants/variant-{a,b,c}.html` with the state switcher intact); only the stage's approval gate merges anything into `docs/design/prototype.html`.
 - **`DESIGN.md` holds token authority.** Engine-invented visual values are rejected; engine output is reconciled into DESIGN.md tokens, never accepted raw.
 - **Locked structure stays locked.** External production engines vary visual properties only; any structural change routes back to `acs-design-interaction-flow`, which reopens the section.
 - **Skills name layers and capabilities, never vendors.** Recognition is by capability signature, in the table above. [`external-skills.md`](external-skills.md) catalogs the ecosystem for a human choosing what to install; no skill reads it at runtime.

@@ -3,8 +3,8 @@ name: acs-draw-portfolio-dag
 description: Use when workstreams or dependency tickets need a portfolio view, frontier visibility, or live delivery progress.
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:08+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:31+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 

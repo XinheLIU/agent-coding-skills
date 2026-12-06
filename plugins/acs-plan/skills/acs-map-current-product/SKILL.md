@@ -4,14 +4,14 @@ description: Map what an existing codebase already does as a product baseline. U
 disable-model-invocation: true
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:50+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:24+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Map Current Product
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Read the standalone [visual report contract](references/visual-report.md) before creating or extending `discovery.html`. This local reference is bundled with the skill; do not depend on `/meta` or another installed skill.
 
@@ -41,7 +41,7 @@ Read product intent, relevant capabilities, gaps, and questions before inspectin
 
 Follow read–match–enrich–verify: create only missing records, preserve other contributions, link related evidence and questions, and return record anchors to the coordinator. If invoked standalone, use supplied context and create useful partial memory; an absent prior artifact is not an absent answer. Missing substantive prerequisites remain explicit questions, not invented facts. Existing authorization governs decisions.
 
-## Boundary
+## Boundaries
 
 Map current behavior, not future scope. Do not validate demand, invent roadmap items, triage an MVP, or design an implementation. Synthesizing a candidate vision is inference about the intent already expressed by existing behavior and stated docs — it is a question for the user, not a roadmap item, and it authorizes no scope. If the request is architecture-only with no user-visible outcome, route to `design/technical/acs-technical-design` (or `acs-design-architecture` directly).
 
@@ -153,7 +153,7 @@ Return the relevant anchors to the coordinator, open the resulting HTML for the 
 - The document's `generated` and `source-revision` meta tags match its visible date and revision; run the [validator](../../resources/skills-src/authoring/scripts/validate-report-html.py) with `--version-only` and fix every error.
 - Run the suite's product-memory validator (`scripts/validate-product-memory.py`, resolved from the ACS suite root) when available; fix errors before reporting.
 
-## Quality Bar
+## Quality bar
 
 - Every implemented story names a persona, action, outcome, surface need, functional modules, and evidence path; deep and fundamental needs are stated or recorded as open questions, each marked with its status (inferred / user-confirmed / evidenced) and source.
 - Candidate visions are supported by at least two story clusters, marked inferred until the user confirms, and never converted into roadmap items.

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Pre-Mortem Analysis
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -165,7 +165,7 @@ A proposed pivot or scope cut stays a proposal. Record user-authorized changes w
 - The document's `generated` and `source-revision` meta tags match its visible date and revision; run the [validator](../../authoring/scripts/validate-report-html.py) with `--version-only` and fix every error.
 - Run `python3 scripts/validate-product-memory.py <file>` when available; fix errors before reporting.
 
-## What This Skill Does NOT Do
+## Boundaries
 
 - **Does not scope the MVP** — it stress-tests a plan, it does not create one
 - **Does not validate demand** — it assumes failure, it does not grade evidence

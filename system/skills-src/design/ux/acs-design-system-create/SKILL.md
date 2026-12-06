@@ -3,7 +3,9 @@ name: acs-design-system-create
 description: Use when a product needs visual style or a design system and has no DESIGN.md or reference brand to adopt.
 ---
 
-Last updated: 2026-10-23
+# Design System Creation
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -18,8 +20,6 @@ context:
 ```
 
 [Shared semantics](../../../../docs/shared-semantics.md#execution)
-
-# Design System Creation
 
 ## Procedure
 

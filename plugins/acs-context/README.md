@@ -1,6 +1,6 @@
 # acs-context
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ACS foundational context and memory infrastructure
 

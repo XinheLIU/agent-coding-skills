@@ -1,6 +1,6 @@
 # acs-plan
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Product discovery, ideation, and requirements skills for the ACS suite.
 

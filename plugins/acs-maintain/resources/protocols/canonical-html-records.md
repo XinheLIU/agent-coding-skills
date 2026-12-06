@@ -1,23 +1,27 @@
 ---
-protocol: acs:html-records
-version: 1.2.0
+protocol: acs:canonical-html-records
+version: 2.0.0
 status: stable
-canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/html-records.md
+canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/canonical-html-records.md
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:59+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:31+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
-# HTML Record Format
+# Canonical HTML Record Format
 
-Last updated: 2026-10-11
+Last updated: 2026-11-11
 
-This is the shared serialization grammar for canonical HTML memory documents: product memory (`product.html`, `discovery.html`) and the design prototype (`prototype.html`). It defines *how* agents write and retrieve records.
+This protocol defines the serialization format for canonical HTML memory documents that persist domain facts: product memory (`product.html`, `discovery.html` during working phases), design prototype (`prototype.html`), and technical design views. These are retained artifacts, not rebuilable reports.
 
-- The domain contracts ([Product](product-memory.md), [Design](design-memory.md)) define which records exist, who owns them and what their statuses mean.
-- [Presenter](presenter.md) owns derived human views.
+- Domain contracts ([Product](product-memory.md), [Design](design-memory.md)) define which records exist, who owns them, and what their statuses mean.
+- [Presenter](presenter.md) owns derived human views (reports, dashboards, delivery plans).
+
+**Canonical vs Presenter HTML:**
+- **Canonical:** Retained domain artifacts with unique facts (product.html, prototype.html) - cannot be deleted and rebuilt
+- **Presenter:** Derived views rebuilable from canonical sources (discovery reports, DAGs, dashboards) - see presenter.md
 
 ## Self-contained document
 

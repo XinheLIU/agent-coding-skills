@@ -3,12 +3,14 @@ name: acs-analyze-test-gaps
 description: Use when business-critical flows may lack adequate tests, test health is uncertain, or a refactor needs a test safety assessment.
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:55+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:26+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
-Last updated: 2026-10-23
+# Test Gap Analyzer
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -23,8 +25,6 @@ context:
 ```
 
 Shared semantics: [shared protocol](../../resources/protocols/skill-declarations.md#skill-declarations); shared execution: [Coordination](../../resources/protocols/context-coordination.md). Apply their memory ownership and save-before-handoff rules; existing authorization persists. For human reports or review feedback, use [Presenter](../../resources/protocols/presenter.md); source records retain authority.
-
-# Test Gap Analyzer
 
 ## Procedure
 

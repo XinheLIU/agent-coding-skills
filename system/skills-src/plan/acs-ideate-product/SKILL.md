@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Ideate Product
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -44,7 +44,7 @@ This skill diagnoses which question is actually open and routes there. It owns n
 its own and writes no analysis — every substantive output belongs to the skill it routes to.
 
 
-## Boundary
+## Boundaries
 
 Routing only. Do not perform the analysis yourself: no demand classification, no user stories,
 no feature triage. If you find yourself writing content for a downstream artifact, invoke that

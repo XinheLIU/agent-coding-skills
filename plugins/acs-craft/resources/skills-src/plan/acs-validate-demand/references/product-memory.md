@@ -1,20 +1,20 @@
 ---
 protocol: acs:product-memory
-version: 1.2.0
+version: 1.3.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/product-memory.md
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:00+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:28+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Product Memory Contract
 
-Last updated: 2026-09-26
+Last updated: 2026-12-05
 
-Product skills contribute to shared product knowledge. A skill owns its reasoning method, not a file or an exclusive section. Read this contract before reading or updating product memory. It also applies when a skill runs standalone. Product documents serialize under the [HTML record format](../../../../protocols/html-records.md); this contract defines which records exist, what they mean, and who may change them.
+Product skills contribute to shared product knowledge. A skill owns its reasoning method, not a file or an exclusive section. Read this contract before reading or updating product memory. It also applies when a skill runs standalone. Product documents serialize under the [Canonical HTML record format](../../../../protocols/canonical-html-records.md); this contract defines which records exist, what they mean, and who may change them.
 
 ## Lifecycle and change identity
 
@@ -32,6 +32,8 @@ The coordinator owns path/identity resolution, serialized contributions, run sta
 - Routing stays in `docs/agents/memory.md` and the single configured run recovery entry (default `<work-root>/<run-id>/state.md`). Record the product identity, document paths when they exist, and the record anchors needed next. Do not create empty documents just to satisfy routing.
 
 Resolve explicit user paths first, then memory configuration and active-state pointers. Reuse the existing product identity for an increment; do not create a new product document for every feature branch. Default product-docs home is `docs/product/`. If product identity or an existing canonical home is ambiguous, ask before choosing it. Without routing configuration, use explicit inputs and an unambiguous established home, or the defaults above for authorized persistence. Use `acs-init-context` only when routing remains ambiguous; configuration absence alone does not block standalone work.
+
+**Placement across projects.** Product records live in the project that ships the product. A product that spans projects keeps one `product.html` in the workspace, and each project's specs and children reference it by qualified reference instead of copying requirements; see [context placement](../../../../protocols/context-placement.md#placement-table). Discovery for a cross-project effort stays in the workspace run.
 
 Canonical product HTML owns Persistent records; discovery HTML owns temporary Working analysis. Neither is a generated twin of Markdown or hidden JSON. Derived reports use [Presenter](../../../../protocols/presenter.md), while product record semantics stay here. Other memory formats, including engineering task Markdown and its generated roadmap, retain their contracts. Read durable records first, then relevant working records and their links, including active review findings that challenge a durable premise. A record in the durable document may be an unresolved question or a proposed amendment: its location alone does not make it accepted.
 
@@ -61,7 +63,7 @@ Create only sections and records supported by this run. Navigation groups are sh
 | `roadmap` | Prioritized tickets decomposing research into concrete changes (`product.html` only) |
 | `research` | Research coverage and readiness tracking (`discovery.html` only) |
 
-Use `<article id="gap-export-feedback" data-kind="gap">` for an addressable record within a semantic `<section>`, per the [HTML record format](../../../../protocols/html-records.md). The `data-kind` vocabulary is a **closed list**:
+Use `<article id="gap-export-feedback" data-kind="gap">` for an addressable record within a semantic `<section>`, per the [Canonical HTML record format](../../../../protocols/canonical-html-records.md). The `data-kind` vocabulary is a **closed list**:
 
 | Kind | One meaningful subject | Typical section |
 | --- | --- | --- |
@@ -116,7 +118,7 @@ Only `acs-define-outcomes` sets these. Downstream skills read them: a proposal t
 
 ### Record identity
 
-One record describes one meaningful subject in a stated context. Match by product, actor, outcome, surface, and relevant version or scenario before creating a record. Similar titles alone do not establish identity. ID stability, promotion pointers, and linking rules follow the [HTML record format](../../../../protocols/html-records.md).
+One record describes one meaningful subject in a stated context. Match by product, actor, outcome, surface, and relevant version or scenario before creating a record. Similar titles alone do not establish identity. ID stability, promotion pointers, and linking rules follow the [Canonical HTML record format](../../../../protocols/canonical-html-records.md).
 
 A `problem` record may state its need at three layers — surface (the stated ask), deep (the motivation the ask serves), fundamental (the instinct-level need, a noun) — each with its own inferred/confirmed/evidenced status and source. Adding or revising layers enriches the record and does not change its identity.
 
@@ -180,21 +182,21 @@ Any product skill can add relevant observations, evidence, gaps, questions, and 
 
 ## Read–match–enrich–verify
 
-1. Resolve the product and effort. Read the document `<nav>`, then fetch only the target records and their evidence, decisions, and dependencies using the [retrieval patterns](../../../../protocols/html-records.md#targeted-retrieval). Do not load every record merely because they share a file.
+1. Resolve the product and effort. Read the document `<nav>`, then fetch only the target records and their evidence, decisions, and dependencies using the [retrieval patterns](../../../../protocols/canonical-html-records.md#targeted-retrieval). Do not load every record merely because they share a file.
 2. Match existing subjects before adding records. Follow promotion pointers. Reuse established answers regardless of which skill supplied them. For an existing durable subject, working analysis links to it and records only new evidence, a proposed amendment, or a disagreement; it does not copy the canonical description.
 3. Create missing records or minimally enrich existing ones: add evidence, refine a finding with its basis, link an assessment, answer a question, or propose a decision. Preserve unrelated fields, user edits, IDs, and layout. Repeating the same run without new information must not duplicate records or evidence.
 4. Preserve conflicting claims and their evidence; explain the disputed scope. Do not use last-writer-wins or average incompatible judgments. If the conflict affects an authorized action, resolve it with evidence or ask the decision-maker.
 5. When changing a premise, inspect records in both active documents that cite it. Mark materially affected conclusions `needs review`, naming the changed premise. Follow affected conclusions onward only where the change matters — including roadmap tickets whose research basis changed. Do not invalidate the whole document or silently recompute another skill's assessment. Existing accepted decisions stay recorded while their applicability is reviewed. Working contributors flag affected durable records through linked review findings in discovery and state, then route reconciliation to `acs-write-prd`; they do not acquire write authority over durable intent. Readers inspect these active review findings before relying on the affected durable conclusions.
 6. Record assessed coverage and omissions — per record, and aggregated in the `research-coverage` record when the run contributes research. A standalone run creates only the useful partial knowledge it can establish from supplied context, code, or evidence. Missing prior skill files never force a pipeline rerun; missing substantive evidence may still block a verdict or commitment. Record the precise question and continue independent analysis.
 7. Verify before reporting:
-   - Every record satisfies the [HTML record format](../../../../protocols/html-records.md): unique `<kind>-<slug>` ID, closed-list `data-kind` inside a shared section, complete `<nav>` index, resolving links and promotion pointers, current `Last updated` dates.
+   - Every record satisfies the [Canonical HTML record format](../../../../protocols/canonical-html-records.md): unique `<kind>-<slug>` ID, closed-list `data-kind` inside a shared section, complete `<nav>` index, resolving links and promotion pointers, current `Last updated` dates.
    - Roadmap tickets carry `data-ticket-type`; committed capabilities carry `data-commitment` (plus `data-depth` where it applies); every roadmap ticket links at least one research-basis record and at least one mission or vision.
    - Observed, proposed, and accepted meanings stay distinct; closures are supported by evidence.
    - Unrelated records, user edits, and IDs are preserved.
    - The configured recovery entry carries changed anchors and a concrete next action; report added, enriched, resolved, disputed, or review-needed records rather than another full report.
    - Run `python3 scripts/validate-product-memory.py <file>` from the repo root when the script is available; fix errors before reporting.
 
-Serialization of shared writes follows the [HTML record format](../../../../protocols/html-records.md#writing) and the shared protocol's coordinated-writes rules.
+Serialization of shared writes follows the [Canonical HTML record format](../../../../protocols/canonical-html-records.md#writing) and the shared protocol's coordinated-writes rules.
 
 ## Promotion and the PRD
 
@@ -208,7 +210,7 @@ Serialization of shared writes follows the [HTML record format](../../../../prot
 
 ## HTML presentation
 
-Product documents follow the [HTML record format](../../../../protocols/html-records.md) for structure, self-containment, retrieval, and write discipline. Human review and derived companions follow [Presenter](../../../../protocols/presenter.md), including version-scoped decisions, deduplication and retrievable reviewed content. Product-specific additions: `data-kind`, `data-ticket-type`, `data-commitment`, and `data-depth` are part of the reading contract, and product mockups are separate, explicitly illustrative prototype artifacts, not a second memory store.
+Product documents follow the [Canonical HTML record format](../../../../protocols/canonical-html-records.md) for structure, self-containment, retrieval, and write discipline. Human review and derived companions follow [Presenter](../../../../protocols/presenter.md), including version-scoped decisions, deduplication and retrievable reviewed content. Product-specific additions: `data-kind`, `data-ticket-type`, `data-commitment`, and `data-depth` are part of the reading contract, and product mockups are separate, explicitly illustrative prototype artifacts, not a second memory store.
 
 ## Existing documents
 

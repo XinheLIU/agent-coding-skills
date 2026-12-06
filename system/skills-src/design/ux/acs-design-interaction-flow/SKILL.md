@@ -3,7 +3,9 @@ name: acs-design-interaction-flow
 description: Use when feature behavior, user flows, wireframes, navigation, or interaction states are unsettled.
 ---
 
-Last updated: 2026-10-23
+# Design Interaction Flow
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -18,8 +20,6 @@ context:
 ```
 
 [Shared semantics](../../../../docs/shared-semantics.md#execution)
-
-# Design Interaction Flow
 
 ## Procedure
 

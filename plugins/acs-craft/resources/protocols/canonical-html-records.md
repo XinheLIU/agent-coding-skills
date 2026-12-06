@@ -1,30 +1,34 @@
 ---
-protocol: acs:html-records
-version: 1.2.0
+protocol: acs:canonical-html-records
+version: 2.0.0
 status: stable
-canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/html-records.md
+canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/canonical-html-records.md
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:02+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:28+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
-# HTML Record Format
+# Canonical HTML Record Format
 
-Last updated: 2026-10-11
+Last updated: 2026-11-11
 
-This is the shared serialization grammar for canonical HTML memory documents: product memory (`product.html`, `discovery.html`) and the design prototype (`prototype.html`). It defines *how* agents write and retrieve records.
+This protocol defines the serialization format for canonical HTML memory documents that persist domain facts: product memory (`product.html`, `discovery.html` during working phases), design prototype (`prototype.html`), and technical design views. These are retained artifacts, not rebuilable reports.
 
-- The domain contracts ([Product](../../../resources/protocols/product-memory.md), [Design](../../../resources/protocols/design-memory.md)) define which records exist, who owns them and what their statuses mean.
-- [Presenter](../../../resources/protocols/presenter.md) owns derived human views.
+- Domain contracts ([Product](product-memory.md), [Design](design-memory.md)) define which records exist, who owns them, and what their statuses mean.
+- [Presenter](presenter.md) owns derived human views (reports, dashboards, delivery plans).
+
+**Canonical vs Presenter HTML:**
+- **Canonical:** Retained domain artifacts with unique facts (product.html, prototype.html) - cannot be deleted and rebuilt
+- **Presenter:** Derived views rebuilable from canonical sources (discovery reports, DAGs, dashboards) - see presenter.md
 
 ## Self-contained document
 
 Write a readable, self-contained document:
 
 - UTF-8, a responsive viewport and a title.
-- A visible update date and revision, with matching `generated`, `source-revision` and `view-kind="living"` meta tags (see [Presenter date and version](../../../resources/protocols/presenter.md#date-and-version)).
+- A visible update date and revision, with matching `generated`, `source-revision` and `view-kind="living"` meta tags (see [Presenter date and version](presenter.md#date-and-version)).
 - Shared CSS inlined once; semantic headings, lists, tables, links and native `<details>`.
 - No build step; it opens from `file://`. No remote dependency is necessary to read it.
 - Every canonical fact is readable from the source HTML with JavaScript disabled.
@@ -59,15 +63,15 @@ Targeted retrieval works only when records stay short:
 - One record per subject. Link to other records; do not copy them.
 - If a record is too long to read in one extract, link its evidence instead of inlining it.
 - Prefer a diagram, table or chip row to prose when it carries the same meaning. Give every diagram an adjacent one-sentence takeaway. Render graph diagrams as inline SVG when available. Otherwise keep their readable diagram source with a text explanation.
-- Write visible text to the [Writing rules](../../../resources/skills-src/authoring/references/visual-report.md#writing).
+- Write visible text to the [Writing rules](../skills-src/authoring/references/visual-report.md#writing).
 
 Collapsing content does not reduce agent context, because agents find the relevant records before they read. Format the source for targeted patches, with one record per readable block.
 
 ## Writing
 
-Section tags do not give concurrency control. Serialize writes to each shared file under the [shared protocol](../../../resources/protocols/skill-declarations.md#coordinated-writes-and-claims).
+Section tags do not give concurrency control. Serialize writes to each shared file under the [shared protocol](skill-declarations.md#coordinated-writes-and-claims).
 
 1. Immediately before you apply a patch, reread its target and the premises it references. If they changed, reconcile first.
 2. Never overwrite a shared file from a stale whole-document snapshot. Keep unrelated fields, user edits, IDs and layout.
 3. Update the visible `Last updated` dates on changed records and on the document. Set the document's `generated` and `source-revision` meta tags to match. A document written before this rule gets the tags on its next write.
-4. Run the [validator](../../../resources/skills-src/authoring/scripts/validate-report-html.py) with `--version-only`. Fix every error.
+4. Run the [validator](../skills-src/authoring/scripts/validate-report-html.py) with `--version-only`. Fix every error.

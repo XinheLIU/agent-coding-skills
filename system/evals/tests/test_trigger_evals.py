@@ -57,7 +57,7 @@ class TriggerEvalTests(unittest.TestCase):
     def test_all_invocable_skills_have_balanced_automatic_fixtures(self):
         self.assertEqual(runner.fixture_errors(), [])
         automatic = {s["name"] for s in self.catalog if s["automatic"]}
-        self.assertEqual(len(automatic), 35)  # Includes the two release-tail skills.
+        self.assertEqual(len(automatic), 36)  # Includes the two release-tail skills.
         self.assertEqual({c["skill"] for c in self.cases}, automatic | {"acs-validate-demand"})
         for skill in automatic:
             for label in ("trigger", "no-trigger"):

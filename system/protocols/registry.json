@@ -7,14 +7,21 @@
       "title": "Skill Context Declaration Contract",
       "canonical": "protocols/skill-declarations.md",
       "anchor": "#skill-declarations",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "status": "stable"
     },
     "context-coordination": {
       "id": "protocol:acs:context-coordination",
       "title": "Context Coordination Workflow",
       "canonical": "protocols/context-coordination.md",
-      "version": "1.3.0",
+      "version": "1.5.0",
+      "status": "stable"
+    },
+    "context-placement": {
+      "id": "protocol:acs:context-placement",
+      "title": "Context Placement Protocol",
+      "canonical": "protocols/context-placement.md",
+      "version": "1.0.0",
       "status": "stable"
     },
     "orchestration": {
@@ -28,28 +35,28 @@
       "id": "protocol:acs:design-memory",
       "title": "Design Domain Memory Contract",
       "canonical": "protocols/design-memory.md",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "status": "stable"
     },
     "engineering-memory": {
       "id": "protocol:acs:engineering-memory",
       "title": "Engineering Domain Memory Contract",
       "canonical": "protocols/engineering-memory.md",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "status": "stable"
     },
     "operations-memory": {
       "id": "protocol:acs:operations-memory",
       "title": "Operations Domain Memory Contract",
       "canonical": "protocols/operations-memory.md",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "status": "stable"
     },
     "product-memory": {
       "id": "protocol:acs:product-memory",
       "title": "Product Domain Memory Contract",
       "canonical": "protocols/product-memory.md",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "status": "stable"
     },
     "canonical-html-records": {
@@ -89,9 +96,9 @@
     },
     "layer-model": {
       "id": "protocol:acs:layer-model",
-      "title": "Three-Layer Conceptual Model",
+      "title": "Three-Layer Concern Model",
       "canonical": "protocols/layer-model.md",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "stable"
     }
   }

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Validate Demand
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 ## Context contract
 
 ```yaml
@@ -155,7 +155,7 @@ confirms it, and it validates no demand.
 - The document's `generated` and `source-revision` meta tags match its visible date and revision; run the [validator](../../authoring/scripts/validate-report-html.py) with `--version-only` and fix every error.
 - Run the suite's product-memory validator (`scripts/validate-product-memory.py`, resolved from the ACS suite root) when available; fix errors before reporting.
 
-## What This Skill Does NOT Do
+## Boundaries
 
 - **Does not frame the problem** — it grades a claim, it does not discover one
 - **Does not confirm a vision** — it may synthesize a candidate as inference; only the user confirms it

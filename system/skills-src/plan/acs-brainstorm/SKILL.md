@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Brainstorm
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -109,7 +109,7 @@ Enrich the shared records in `discovery.html`: users/problems for the brief, ris
 - The document's `generated` and `source-revision` meta tags match its visible date and revision; run the [validator](../../authoring/scripts/validate-report-html.py) with `--version-only` and fix every error.
 - Run the suite's product-memory validator (`scripts/validate-product-memory.py`, resolved from the ACS suite root) when available; fix errors before reporting.
 
-## What This Skill Does NOT Do
+## Boundaries
 
 - **Does not generate ideas** — it clarifies an existing one
 - **Does not validate demand** — it frames the problem, not the evidence

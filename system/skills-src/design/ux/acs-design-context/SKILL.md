@@ -3,7 +3,9 @@ name: acs-design-context
 description: Use when design work lacks a canonical DESIGN.md, legacy design authority needs migration, or visual rules have drifted.
 ---
 
-Last updated: 2026-10-23
+# Design Context
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -20,20 +22,20 @@ context:
 [Shared semantics](../../../../docs/shared-semantics.md#execution)
 
 
-# Design Context
-
 Establish the design authority every other UX skill depends on: a canonical `DESIGN.md` at the project root.
 
 Shared design understanding is a triad — `product.html` is **why**, `DESIGN.md` is **how**, `docs/design/prototype.html` is **what** ([references/design-memory.md](references/design-memory.md)). This skill owns the **how**. It resolves design authority from whatever exists — a `DESIGN.md` already at the root, a reference site or brand, a legacy `docs/design/system.md`, or nothing — and leaves one canonical `DESIGN.md` behind. It does not design; it decides authority.
 
-## When to Use
+The triad belongs to the project that ships the surface. When several projects share tokens or a component library, that source has one home — the project that ships it, or the workspace — and this project's `DESIGN.md` cites it with a consumed revision and keeps only this project's rules, as [placement across projects](references/design-memory.md#the-triad) requires. Never copy a shared source into a project as a new authority.
+
+## When to use
 
 - Starting design work and no `DESIGN.md` exists at the project root
 - A legacy `docs/design/system.md` exists and has not been folded into `DESIGN.md`
 - You have a reference site or brand ("make it look like X") and want it converted into design authority
 - An existing DESIGN.md may have drifted from its source, or an external ⑤ tool updated it and the prototype's tokens need re-syncing
 
-Do NOT use when:
+## When NOT to use
 
 - `DESIGN.md` exists and is current — downstream skills read it directly; re-run only to re-sync or migrate
 - You want to design user flows or screens — that's `/acs-design-interaction-flow`, which runs after this
@@ -44,6 +46,7 @@ Do NOT use when:
 **Upstream (all optional — skill decides from what exists):**
 - `DESIGN.md` at project root (YAML frontmatter tokens + prose rationale)
 - `docs/design/system.md` (legacy token source, if never migrated)
+- A shared token source named by the workspace, cited as `<project>:<path> @ <commit>`, when several projects share tokens
 - the configured product document (`product.html#prd`, or a canonical legacy PRD) — the **why**: persona, platform, product type
 - A user-supplied reference (site URL, brand name, screenshot) if offered in conversation
 
@@ -184,7 +187,7 @@ Durability test: if the work root were deleted, would the project lose a fact it
 
 Which design authority won is a decision someone would otherwise re-litigate, so it promotes. Record provenance in `## References` on the way through (Step 4), and when the choice was contested — an imported brand overriding a hand-built system, say — route the rationale to an ADR rather than leaving it in the conversation.
 
-## Quality Gates
+## Quality gates
 
 Before writing `DESIGN.md`:
 

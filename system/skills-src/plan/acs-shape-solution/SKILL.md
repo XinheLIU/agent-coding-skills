@@ -4,7 +4,9 @@ description: Turn a validated demand or current-product baseline into a concrete
 disable-model-invocation: true
 ---
 
-Last updated: 2026-10-23
+# Shape Solution
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -19,8 +21,6 @@ context:
 ```
 
 [Shared semantics](../../../docs/shared-semantics.md#execution)
-
-# Shape Solution
 
 ## Procedure
 

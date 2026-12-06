@@ -441,7 +441,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate presenter views for human review")
     parser.add_argument(
         "--type",
-        choices=["adr", "validation", "catalog", "changes", "all"],
+        choices=["adr", "validation", "catalog", "changes", "context", "all"],
         default="all",
         help="Report type to generate"
     )
@@ -467,6 +467,19 @@ def main():
         output_path = OUTPUT_DIR / filename
         output_path.write_text(html)
         print(f"Generated: {output_path}")
+
+    # Generate context status for --all or --type=context
+    if args.type in ["all", "context"]:
+        import subprocess
+        result = subprocess.run(
+            [ROOT / "scripts/generate-context-status.py"],
+            capture_output=True,
+            text=True
+        )
+        if result.returncode == 0:
+            print(result.stdout.strip())
+        else:
+            print(f"Warning: context status generation failed: {result.stderr}")
 
 
 if __name__ == "__main__":

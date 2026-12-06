@@ -1,13 +1,13 @@
 ---
 protocol: acs:context-coordination
-version: 1.3.0
+version: 1.5.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/context-coordination.md
 ---
 
 # Context Coordination
 
-Last updated: 2026-11-11
+Last updated: 2026-12-05
 
 The active agent performs this coordinator role under the [shared protocol](skill-declarations.md), including when invoking a skill standalone. This is a Harness contract supported by a read-only executable kernel, not a new coordination service. Domain skills return results and proposed transitions; the coordinator applies shared state changes through capabilities actually available in the session.
 
@@ -62,10 +62,21 @@ Other tracker/HTML/environment revision formats require a host adapter or domain
 
 Before the first skill, apply the [rigor tiers](../workflows/README.md#rigor-tiers): announce the tier and reason and record the tier, current stage, approval reference or pending gate, and model/sensor cadence in the single configured recovery entry. On resume, recover that selection and its approvals; hidden complexity can only raise the tier. The workflow owns tier selection and staged approval; [Questioning](questioning.md) owns how missing decisions are asked. This applies to standalone skill entry as well as workflow entry.
 
+### Context currency check
+
+After resolving the project and any workspace under [placement resolution](context-placement.md#resolution), resolving change/task identity, and reading the recovery entry, check context currency before dispatching the declared domain skill. A run that spans projects applies the checks to the workspace root and to each project it writes to; a project it only reads needs its routing index alone.
+
+1. **No routing index** — if the resolved project's `docs/agents/memory.md` does not exist, dispatch `acs-init-context` first; the declared domain skill waits until routing is confirmed.
+2. **Stale or absent sync** — if the recovery entry records no `last_sync` timestamp, or the recorded timestamp is older than the configured retention window (default 14 days), dispatch `acs-sync-context` in Fast mode; record the new timestamp before continuing.
+3. **Corpus growth** — if the tracked file count in the boundary has grown by more than the configured growth threshold (default 50 files) since the last recorded sync, dispatch `acs-sync-context` in Fast mode.
+4. **Workspace drift** — if the task needs a workspace record and the project's `Workspace` row and the workspace index disagree, or the workspace is not on disk, report it. Work that needs the record waits for the user to confirm the workspace or authorize a clone; project-only work proceeds.
+
+This check runs once per session at the declaration step, not at every skill invocation. When all four conditions are clear, proceed normally. Fast mode narrows the boundary to changed paths and reports without applying actions; it does not block the declared skill with a full retention sweep.
+
 ## Assemble only the needed context
 
-1. Resolve canonical change/task identity and paths by the protocol's precedence. Keep the established tracker; for new local changes use tracked `docs/changes/<change-id>/`, with scratch in the configured work root.
-2. Read canonical ticket status and the active run's single configured recovery entry. Follow the chosen skill's `context.requires` and relevant `retrieves` selectors. Product HTML: read navigation, then only the relevant articles and their premises; do not load every domain contract.
+1. Resolve canonical change/task identity and paths by the protocol's precedence. Keep the established tracker; for new local changes use tracked `docs/changes/<change-id>/`, with scratch in the configured work root. Place records and scratch by [the placement rule](context-placement.md#placement-rule): a cross-project change keeps its parent and run in the workspace and a child in each project it changes.
+2. Load the workspace's index and routing before a project's, then only the projects the step touches, as [working across projects](context-placement.md#working-across-projects) bounds it. Read canonical ticket status and the active run's single configured recovery entry. Follow the chosen skill's `context.requires` and relevant `retrieves` selectors. Product HTML: read navigation, then only the relevant articles and their premises; do not load every domain contract.
 3. Supply references, consumed revisions, scope, relevant constraints, and known review findings. Resolve missing answers from existing artifacts before asking. An inaccessible source is transported as a bounded temporary excerpt with its source revision; never create another normative spec.
 4. Bind requests to tools, skills, agents, shell commands, or direct work that actually exist. A named consumer is not a dispatch instruction. If a capability is absent, perform the stage directly when competent, or report the concrete missing capability and its blocking effect.
 
@@ -73,7 +84,7 @@ Before the first skill, apply the [rigor tiers](../workflows/README.md#rigor-tie
 
 **Dispatch semantics.** Implementation proposes slices, dependency edges, and shared-write risks. Only the unblocked frontier may be delegated through a verified, authorized subagent binding under the [orchestration contract](orchestration.md). Disjoint filenames alone do not prove independence: shared contracts, generated outputs, configuration, migrations, and tests can still require serialization. Unavailable delegation means direct serial execution when competent.
 
-**Claim semantics.** The protocol's [exclusive claims and serialized writer](skill-declarations.md#coordinated-writes-and-claims) protect canonical task ownership and shared state. Worktrees isolate contributions; one writer reconciles shared files/tracker records. Check target and premise revisions immediately before applying a contribution; changed revisions require reconciliation. A stale claim request returns a conflict, never an overwrite. Without safe claims, work serially; without exclusive shared-write authority, block the affected writes. Canonical ticket status stays in its tracker; claims and execution steps do not become another status source.
+**Claim semantics.** The protocol's [exclusive claims and serialized writer](skill-declarations.md#coordinated-writes-and-claims) protect canonical task ownership and shared state. Worktrees isolate contributions; one writer reconciles shared files/tracker records. Check target and premise revisions immediately before applying a contribution; changed revisions require reconciliation. A stale claim request returns a conflict, never an overwrite. Without safe claims, work serially; without exclusive shared-write authority, block the affected writes. Canonical ticket status stays in its tracker; claims and execution steps do not become another status source. Across projects, the coordinator at the workspace schedules project children from the parent's ordering; claims and write serialization stay inside each repository, and no claim spans repositories.
 
 **Reconciliation semantics.** Preserve contribution ownership. Reconcile by stable subject/record IDs; repeat submissions with unchanged evidence are no-ops. Conflicting assessments remain visible until their owner resolves them. Skill output may propose changes to another domain, but does not authorize them.
 
@@ -105,6 +116,8 @@ Within an authorized execution plan, these action/plan classes require a stop of
 | Security-sensitive action | Check existing explicit authorization for this exact action; if missing or insufficient, stop and ask before acting. |
 | Externally visible action | Check existing explicit authorization for this exact action; if missing or insufficient, stop and ask before acting. |
 | Hopeless plan | Stop and report when no evidence-backed safe path remains; do not guess a new direction. |
+
+Cloning a repository is security-sensitive unless a workspace pointer's clone clause covers that remote and destination. Writing into a repository the workspace index does not list is outside any run's authorization.
 
 These four classes do not override user challenges, explicit user gates, missing required capabilities, or the [bounded retry policy](orchestration.md#failure-policy). Existing authorization persists: do not ask again for an already authorized action whose scope and conditions still match. A mechanical or taste classification grants no authority to cross a gate. Continue independent authorized work while a dependent action is stopped. Ordinary ambiguity within scope is a ruling, not a reason to stall the whole run.
 

@@ -3,14 +3,14 @@ name: acs-create-readme
 description: Use when a project needs a new README or its human-facing introduction, setup instructions, or navigation needs revision.
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:59+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:28+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Create README
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Write for a human arriving with zero project context. The README should answer
 what problem this solves, how to run it, and where to go next in under a minute.
@@ -58,6 +58,12 @@ installation sources, supported versions or contact details.
 
 Use [the README template](references/readme-template.md) as an adaptable
 blueprint. Keep only sections that serve this project; replace every placeholder.
+
+At a workspace root, the README is the human entrance to the workspace: what it
+coordinates, how to start a session there, and a link to `docs/agents/workspace.md`
+for the project list. Each project keeps its own README; the human layer explains
+and links records, as [context placement](../../resources/protocols/context-placement.md#context-layers)
+describes, and never copies another project's README.
 
 ## 3. Draft from evidence
 

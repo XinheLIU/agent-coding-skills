@@ -1,6 +1,6 @@
 # acs-protocols
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Shared ACS contracts and workflows; optional legacy distribution.
 

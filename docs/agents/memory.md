@@ -14,7 +14,7 @@ Routing index for shared context in this repository, per [the shared protocol](.
 | Change records | `docs/changes/<change-id>/`, created lazily |
 | Decision records | `docs/adr/NNNN-<slug>.md` |
 | Changelog | [`CHANGELOG.md`](../../CHANGELOG.md), the promotion target for retained summaries |
-| Retention window | 14 days, measured by the last commit touching the file |
+| Retention window | 7 days (file mtime for gitignored/untracked content; last commit for tracked content) |
 | Domain memory | none; the product's own contracts under `system/protocols/` serve this role |
 | Product memory | not configured — this repository's product intent lives in [`README.md`](../../README.md) |
 | Code index | disabled |

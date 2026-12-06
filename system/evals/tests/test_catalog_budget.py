@@ -116,7 +116,7 @@ class CatalogBudgetTests(unittest.TestCase):
         protocol.parent.mkdir()
         protocol.write_text("## Handoff consumers\n")
         skill = self.suite / "skills-src/test/acs-example/SKILL.md"
-        skill.write_text(skill.read_text() + "\n```yaml\ncontext:\n" + "".join(
+        skill.write_text(skill.read_text() + "\n# Example\n\nLast updated: 2026-12-05\n\n## Context contract\n\n```yaml\ncontext:\n" + "".join(
             f"  {field}: []\n" for field in
             ("requires", "retrieves", "produces", "updates", "invalidates", "handoff_to")
         ) + "```\n")

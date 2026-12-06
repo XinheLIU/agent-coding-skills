@@ -5,7 +5,7 @@ description: Use when a project needs a new README or its human-facing introduct
 
 # Create README
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Write for a human arriving with zero project context. The README should answer
 what problem this solves, how to run it, and where to go next in under a minute.
@@ -49,6 +49,12 @@ installation sources, supported versions or contact details.
 
 Use [the README template](references/readme-template.md) as an adaptable
 blueprint. Keep only sections that serve this project; replace every placeholder.
+
+At a workspace root, the README is the human entrance to the workspace: what it
+coordinates, how to start a session there, and a link to `docs/agents/workspace.md`
+for the project list. Each project keeps its own README; the human layer explains
+and links records, as [context placement](../../../protocols/context-placement.md#context-layers)
+describes, and never copies another project's README.
 
 ## 3. Draft from evidence
 

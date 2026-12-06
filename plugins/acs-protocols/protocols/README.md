@@ -1,14 +1,14 @@
 ---
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:39:48+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:23+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Shared Protocols
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 `system/protocols/` is the canonical source of shared memory, ownership and handoff contracts. Skills own domain reasoning; the active coordinator resolves and reconciles records; Presenter organizes human reading. The [accepted design](../resources/docs/context-memory-presenter-proposal.md) explains the two-memory model and its trade-offs.
 
@@ -17,9 +17,11 @@ The contracts layer cleanly; each file stays in its layer:
 ```text
 L0  Memory model      Working | Persistent{Intent, Current, Changes} | derived views,
                       plus identity, freshness and retention — skill-declarations.md
+    Placement         run | project | workspace roots and context layers —
+                      context-placement.md
 L1  Domain records    which records exist, ownership, status semantics — product/design/
                       engineering/operations-memory.md (format-free)
-L2  Formats           how records serialize — html-records.md; run-state, CONTEXT and
+L2  Formats           how records serialize — canonical-html-records.md; run-state, CONTEXT and
                       ADR templates under acs-init-context/references/
 L3  Presenter         derived human views and review reconciliation — presenter.md,
                       indexing the shared report templates
@@ -29,12 +31,22 @@ L4  Runtime           coordination, claims, orchestration, six-field declaration
 
 A domain contract never teaches HTML; a format file never defines ownership; a Presenter view never owns facts.
 
+These terms recur across the contracts with distinct meanings. Name the one you mean:
+
+| Term | Values | Answers | Owner |
+| --- | --- | --- | --- |
+| Memory class | Working; Persistent Intent, Current, Changes; derived view | What kind of record is this? | [Shared Context](skill-declarations.md) |
+| Placement | `run`, `project`, `workspace` | Which root holds it? | [Context placement](context-placement.md) |
+| Context layer | `agent`, `record`, `human`, `derived`, `private` | What role does it play, and who maintains it? | [Context placement](context-placement.md) |
+| Concern layer | product, business, engineering foundation | What kind of work is this decision? | [Layer model](layer-model.md) |
+
 | Contract | Layer | Read when |
 | --- | --- | --- |
 | [Shared Context](skill-declarations.md) | L0/L4 | Declaring inputs/outputs, classifying records, resolving identity, handing off or cleaning up |
 | [Coordination](context-coordination.md) | L4 | Assembling context, serializing contributions, resuming a run or routing review |
+| [Context placement](context-placement.md) | L0 | Deciding whether a record belongs to a run, a project or a shared workspace; working across repositories or monorepo boundaries |
 | [Presenter](presenter.md) | L3 | Producing a human view, reconciling feedback or retaining reviewed content |
-| [HTML records](html-records.md) | L2 | Writing or retrieving canonical HTML memory documents |
+| [Canonical HTML records](canonical-html-records.md) | L2 | Writing or retrieving canonical HTML memory documents |
 | [Product](product-memory.md) | L1 | Reading or changing product records, requirements or product decisions |
 | [Design](design-memory.md) | L1 | Changing design authority, contracts, prototypes or design decisions |
 | [Engineering](engineering-memory.md) | L1 | Planning, implementing, testing or retaining verification evidence |
@@ -42,6 +54,7 @@ A domain contract never teaches HTML; a format file never defines ownership; a P
 | [Orchestration](orchestration.md) | L4 | Dispatching and reconciling implementation work |
 | [Questioning](questioning.md) | L4 | Classifying candidate questions, ordering frontier rounds, and confirming shared understanding |
 | [Task graph](task-graph.md) | L3 | Rendering or reading a task DAG, delivery plan, or roadmap view |
+| [Layer model](layer-model.md) | L1 overlay | Classifying a decision as product, business or engineering-foundation work |
 
 ## Source references and distribution
 

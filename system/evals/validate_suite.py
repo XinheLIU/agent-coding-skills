@@ -255,6 +255,32 @@ def declaration_errors(text: str) -> list[str]:
     return errors
 
 
+PLACEMENT_SELECTORS = {"context.routing", "context.runtime_bindings"}
+PLACEMENT_LINK = re.compile(r"\]\([^)]*protocols/context-placement\.md[^)]*\)")
+
+
+def structure_errors(text: str) -> list[str]:
+    """Every skill opens the same way, and skills that write routing link placement."""
+    errors: list[str] = []
+    body = FENCE.sub("", text)
+    heading = re.search(r"^# \S", body, re.MULTILINE)
+    updated = re.search(r"^Last updated: \d{4}-\d{2}-\d{2}$", body, re.MULTILINE)
+    contract = re.search(r"^## Context contract$", body, re.MULTILINE)
+    if not heading or not contract or heading.start() > contract.start():
+        errors.append("the H1 must precede ## Context contract")
+    elif not updated or not heading.start() < updated.start() < contract.start():
+        errors.append("Last updated must sit between the H1 and ## Context contract")
+    block = re.search(r"^```yaml\ncontext:\n(.*?)^```", text, re.MULTILINE | re.DOTALL)
+    declared: set[str] = set()
+    for field in ("produces", "updates"):
+        match = re.search(rf"^  {field}: \[([^\]]*)\]", block[1] if block else "", re.MULTILINE)
+        if match:
+            declared.update(value.strip() for value in match[1].split(",") if value.strip())
+    if declared & PLACEMENT_SELECTORS and not PLACEMENT_LINK.search(body):
+        errors.append("writes routing or runtime bindings but does not link protocols/context-placement.md")
+    return errors
+
+
 def validate(suite: Path = SUITE, *, inventory_only: bool = False) -> list[str]:
     errors = inventory_errors(suite)
     if inventory_only:
@@ -264,7 +290,7 @@ def validate(suite: Path = SUITE, *, inventory_only: bool = False) -> list[str]:
     for path in skills:
         text = path.read_text(encoding="utf-8")
         relative = path.relative_to(suite)
-        for error in declaration_errors(text):
+        for error in declaration_errors(text) + structure_errors(text):
             errors.append(f"{relative}: {error}")
     excluded = {"IMPLEMENTATION-SUMMARY.md", "MEMORY-ENHANCEMENT-ANALYSIS.md"}
     for path in suite.rglob("*"):

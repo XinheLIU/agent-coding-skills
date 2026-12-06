@@ -1,6 +1,6 @@
 # acs-deploy
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 Pull request preparation and production release skills for the ACS suite.
 

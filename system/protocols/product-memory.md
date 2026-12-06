@@ -1,13 +1,13 @@
 ---
 protocol: acs:product-memory
-version: 1.2.0
+version: 1.3.0
 status: stable
 canonical: https://github.com/XinheLIU/agent-coding-skills/blob/main/system/protocols/product-memory.md
 ---
 
 # Product Memory Contract
 
-Last updated: 2026-09-26
+Last updated: 2026-12-05
 
 Product skills contribute to shared product knowledge. A skill owns its reasoning method, not a file or an exclusive section. Read this contract before reading or updating product memory. It also applies when a skill runs standalone. Product documents serialize under the [Canonical HTML record format](canonical-html-records.md); this contract defines which records exist, what they mean, and who may change them.
 
@@ -27,6 +27,8 @@ The coordinator owns path/identity resolution, serialized contributions, run sta
 - Routing stays in `docs/agents/memory.md` and the single configured run recovery entry (default `<work-root>/<run-id>/state.md`). Record the product identity, document paths when they exist, and the record anchors needed next. Do not create empty documents just to satisfy routing.
 
 Resolve explicit user paths first, then memory configuration and active-state pointers. Reuse the existing product identity for an increment; do not create a new product document for every feature branch. Default product-docs home is `docs/product/`. If product identity or an existing canonical home is ambiguous, ask before choosing it. Without routing configuration, use explicit inputs and an unambiguous established home, or the defaults above for authorized persistence. Use `acs-init-context` only when routing remains ambiguous; configuration absence alone does not block standalone work.
+
+**Placement across projects.** Product records live in the project that ships the product. A product that spans projects keeps one `product.html` in the workspace, and each project's specs and children reference it by qualified reference instead of copying requirements; see [context placement](context-placement.md#placement-table). Discovery for a cross-project effort stays in the workspace run.
 
 Canonical product HTML owns Persistent records; discovery HTML owns temporary Working analysis. Neither is a generated twin of Markdown or hidden JSON. Derived reports use [Presenter](presenter.md), while product record semantics stay here. Other memory formats, including engineering task Markdown and its generated roadmap, retain their contracts. Read durable records first, then relevant working records and their links, including active review findings that challenge a durable premise. A record in the durable document may be an unresolved question or a proposed amendment: its location alone does not make it accepted.
 

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generated" content="{{GENERATED_DATE}}">
+<meta name="source-revision" content="{{SOURCE_REVISION}}">
+<title>Context Setup — {{REPOSITORY}}</title>
+<style>
+:root{color-scheme:light dark;--page:#f6f7f9;--panel:#ffffff;--line:#e2e5ea;--ink:#1f2430;--muted:#6b7280;--link:#3b6db5;--accent:#4b82c9;--shadow:rgba(31,36,48,.08);--keep-bg:#e6f5ec;--keep-bd:#4a9d6e;--keep-fg:#1e6b45;--create-bg:#e8f1fc;--create-bd:#4b82c9;--create-fg:#1e4a8a;--repair-bg:#fdf2df;--repair-bd:#cf9a35;--repair-fg:#7c5510;}
+@media (prefers-color-scheme: dark){:root{--page:#14161a;--panel:#1c1f25;--line:#2c313a;--ink:#e7eaf0;--muted:#9aa3b2;--link:#8fb4e8;--accent:#5b93d9;--shadow:rgba(0,0,0,.5);--keep-bg:#14301f;--keep-bd:#4fae7d;--keep-fg:#9fe0bd;--create-bg:#14263f;--create-bd:#5b93d9;--create-fg:#a8c9f0;--repair-bg:#33290f;--repair-bd:#c9922f;--repair-fg:#f0cf8a;}}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;color:var(--ink);background:var(--page);padding:2rem;}
+.header{background:var(--panel);padding:1.5rem;border-radius:8px;margin-bottom:2rem;border-left:4px solid var(--accent);}
+.header h1{font-size:1.75rem;margin-bottom:0.5rem;}
+.meta{font-size:0.875rem;color:var(--muted);}
+.overview{background:var(--panel);padding:1.5rem;border-radius:8px;margin-bottom:2rem;}
+.pills{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;}
+.pill{padding:0.5rem 1rem;border-radius:20px;font-size:0.875rem;font-weight:600;display:inline-flex;align-items:center;gap:0.5rem;}
+.pill.keep{background:var(--keep-bg);color:var(--keep-fg);border:1.5px solid var(--keep-bd);}
+.pill.create{background:var(--create-bg);color:var(--create-fg);border:1.5px solid var(--create-bd);}
+.pill.repair{background:var(--repair-bg);color:var(--repair-fg);border:1.5px solid var(--repair-bd);}
+.recommendation{margin-top:1rem;padding:1rem;background:var(--page);border-radius:6px;font-weight:500;}
+.card{background:var(--panel);border-radius:8px;border:1px solid var(--line);margin-bottom:1.5rem;overflow:hidden;}
+.card-header{padding:1.25rem;border-bottom:1px solid var(--line);}
+.card-header h2{font-size:1.25rem;display:flex;align-items:center;gap:0.75rem;}
+.card-body{padding:1.25rem;}
+table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+th{text-align:left;padding:0.75rem;background:var(--page);font-weight:600;border-bottom:2px solid var(--line);}
+td{padding:0.75rem;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+.badge{display:inline-block;padding:0.25rem 0.625rem;border-radius:12px;font-size:0.75rem;font-weight:600;text-transform:uppercase;}
+.badge.keep{background:var(--keep-bg);color:var(--keep-fg);}
+.badge.create{background:var(--create-bg);color:var(--create-fg);}
+.badge.repair{background:var(--repair-bg);color:var(--repair-fg);}
+.basis{color:var(--muted);font-size:0.875rem;}
+.file-list{list-style:none;}
+.file-list li{padding:0.5rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
+.file-list li:last-child{border-bottom:none;}
+.file-path{font-family:'SF Mono',Monaco,monospace;font-size:0.875rem;}
+.action{font-size:0.875rem;color:var(--muted);}
+code,pre{font-family:'SF Mono',Monaco,monospace;font-size:0.875rem;background:var(--page);padding:0.125rem 0.375rem;border-radius:4px;}
+pre{padding:1rem;overflow-x:auto;line-height:1.5;}
+details{margin-top:1rem;}
+summary{cursor:pointer;font-weight:600;padding:0.5rem;background:var(--page);border-radius:4px;}
+summary:hover{background:var(--line);}
+.grid{display:grid;grid-template-columns:200px 1fr 120px 1fr;gap:0.75rem;align-items:start;}
+@media (max-width:768px){.grid{grid-template-columns:1fr;}}
+svg{display:block;max-width:100%;height:auto;}
+a{color:var(--link);}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Context Setup — {{REPOSITORY}}</h1>
+<div class="meta">{{GENERATED_DATE}} · {{SOURCE_REVISION}} · {{SCOPE}}</div>
+</div>
+
+<div class="overview">
+<div class="pills">
+{{PILLS}}
+</div>
+<div class="recommendation">{{TOP_RECOMMENDATION}}</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>Configuration Summary</h2>
+</div>
+<div class="card-body">
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Disposition</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+{{CONFIG_ROWS}}
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>Files to Create/Update</h2>
+</div>
+<div class="card-body">
+<ul class="file-list">
+{{FILE_ROWS}}
+</ul>
+<details>
+<summary>Content to Preserve</summary>
+{{PRESERVE_CONTENT}}
+</details>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>Verification Commands</h2>
+</div>
+<div class="card-body">
+<pre>{{VERIFICATION_COMMANDS}}</pre>
+<details>
+<summary>Expected Results</summary>
+{{EXPECTED_RESULTS}}
+</details>
+</div>
+</div>
+
+</body>
+</html>

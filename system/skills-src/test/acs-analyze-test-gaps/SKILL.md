@@ -3,7 +3,9 @@ name: acs-analyze-test-gaps
 description: Use when business-critical flows may lack adequate tests, test health is uncertain, or a refactor needs a test safety assessment.
 ---
 
-Last updated: 2026-10-23
+# Test Gap Analyzer
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -18,8 +20,6 @@ context:
 ```
 
 [Shared semantics](../../../docs/shared-semantics.md#execution)
-
-# Test Gap Analyzer
 
 ## Procedure
 

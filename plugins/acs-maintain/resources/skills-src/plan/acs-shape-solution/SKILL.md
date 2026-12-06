@@ -4,12 +4,14 @@ description: Turn a validated demand or current-product baseline into a concrete
 disable-model-invocation: true
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:06+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:31+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
-Last updated: 2026-10-23
+# Shape Solution
+
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -24,8 +26,6 @@ context:
 ```
 
 Shared semantics: [shared protocol](../../../protocols/skill-declarations.md#skill-declarations); shared execution: [Coordination](../../../protocols/context-coordination.md). Apply their memory ownership and save-before-handoff rules; existing authorization persists. For human reports or review feedback, use [Presenter](../../../protocols/presenter.md); source records retain authority.
-
-# Shape Solution
 
 ## Procedure
 

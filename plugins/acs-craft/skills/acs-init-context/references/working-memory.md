@@ -1,14 +1,14 @@
 ---
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:00+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:28+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Working Memory
 
-Last updated: 2026-09-25
+Last updated: 2026-12-05
 
 Use the lifecycle and retention rules in [PROTOCOL.md](../../../resources/protocols/skill-declarations.md). This reference defines recoverable run state; Persistent proposals, decisions and evidence live separately in established tracker/document homes, defaulting to tracked `docs/changes/<change-id>/` for new local-only changes.
 
@@ -34,6 +34,15 @@ Create only artifacts needed by the run:
 ```
 
 Keep established paths. A canonical ticket or spec already under a legacy work root must be retained or moved with stable identity and repaired links before deleting that root. Location does not turn Persistent Changes into scratch.
+
+## Runs that span projects
+
+A run that changes several projects lives in the workspace's work root, by [the placement rule](../../../resources/protocols/context-placement.md#placement-rule). Its one recovery entry names the parent change and, for each project, the child record, the branch or worktree, and the base revision. Project work roots hold no second recovery entry for the same run; a project-local scratch note is linked from the workspace entry or not kept.
+
+```markdown
+## Projects
+- <project>: child `<project>:docs/changes/<change-id>/` · branch `<branch>` · base `<commit>` · status <child status reference>
+```
 
 ## State template
 

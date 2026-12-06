@@ -40,7 +40,7 @@ class GeneratedBoilerplateTests(unittest.TestCase):
     def test_all_sources_route_to_preserved_variants_and_expand_once(self) -> None:
         suite = REPOSITORY / "system"
         sources = sorted((suite / "skills-src").rglob("SKILL.md"))
-        self.assertEqual(len(sources), 45)
+        self.assertEqual(len(sources), 46)
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "package"
             builder.build_package(suite, output, {source.parent.name: source.parent for source in sources},
@@ -53,7 +53,10 @@ class GeneratedBoilerplateTests(unittest.TestCase):
                 packaged = (output / "skills" / source.parent.name / "SKILL.md").read_text()
                 self.assertEqual(packaged.count("Shared semantics:"), 1, source.parent.name)
                 self.assertNotIn("[Shared semantics](", packaged)
-                self.assertEqual(original.split("---", 2)[1], packaged.split("---", 2)[1])
+                provenance = ("derived:", "generator:", "source_commit:", "generated_at:", "authority:")
+                packaged_front = "\n".join(line for line in packaged.split("---", 2)[1].splitlines()
+                                             if not line.startswith(provenance))
+                self.assertEqual(original.split("---", 2)[1], packaged_front + "\n")
                 self.assertEqual(validator.link_errors(source, suite), [])
             cases = {
                 "acs-tdd": "Apply their memory ownership and save-before-handoff rules; existing authorization persists.",

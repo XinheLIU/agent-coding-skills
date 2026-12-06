@@ -5,7 +5,7 @@ description: Use when conversation cannot settle a specific behavior or interfac
 
 # Validate Prototype
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -137,7 +137,7 @@ Unreviewed exploration is disposable after reconciliation. Preserve the decision
 
 Use coordinator-resolved existing homes or protocol defaults; ask only when identity or destination remains ambiguous.
 
-## What This Skill Does NOT Do
+## Boundaries
 
 - **Does not design the system** — it answers one question, not the architecture
 - **Does not write production code** — it produces throwaway variants, not shippable features

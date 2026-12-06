@@ -1,16 +1,16 @@
 ---
 name: acs-init-context
-description: Use when context setup is requested or missing routing blocks a required persistent write.
+description: Use when context setup is requested for a repository or a multi-repository workspace, or missing routing blocks a required persistent write.
 derived: true
 generator: scripts/build-plugins.py
-source_commit: 348af1fa8dcd303fb92265a17e36ddd7febaf0d8
-generated_at: 2026-11-11T13:40:02+08:00
+source_commit: 6148844f14c15dc5dac35ca3a3bec4d79cbe5975
+generated_at: 2026-12-06T00:19:29+08:00
 authority: "Code-first. If this conflicts with system/, regenerate from system/."
 ---
 
 # Init Context
 
-Last updated: 2026-10-23
+Last updated: 2026-12-05
 
 ## Context contract
 
@@ -27,9 +27,14 @@ context:
 Shared semantics: [shared protocol](../../resources/protocols/skill-declarations.md#skill-declarations); shared execution: [Coordination](../../resources/protocols/context-coordination.md). Domain results and proposed transitions use those contracts; existing authorization persists.
 
 
-Set up routing for Working and Persistent Memory under the model in [the protocol](../../resources/protocols/skill-declarations.md). Do not define another layer scheme.
+Set up routing for Working and Persistent Memory under the model in [the protocol](../../resources/protocols/skill-declarations.md), placing each record at the root [context placement](../../resources/protocols/context-placement.md) assigns it. Do not define another layer scheme.
 
 `AGENTS.md` and `docs/agents/memory.md` are routing indexes. They point at canonical sources instead of copying their contents.
+
+## Choose the mode
+
+- **Project mode** (default): steps 1–7 below, for one project root — a repository, or one declared monorepo boundary. Resolve its workspace first under [placement resolution](../../resources/protocols/context-placement.md#resolution); a project that belongs to one records the `Workspace` row and leaves shared records to the workspace.
+- **Workspace mode:** the user asks to work across several repositories through a home repository, to set one up or repair it, or to declare monorepo boundaries. Load [`references/workspace-setup.md`](references/workspace-setup.md); it runs these same steps once per root it creates or repairs, behind one confirmation gate.
 
 ## 1. Inspect
 
@@ -49,10 +54,11 @@ Reuse settled choices. Resolve only these missing values:
 - **Change records:** preserve the canonical ticket/spec home; new local changes use tracked `docs/changes/<change-id>/`. Keep canonical ticket ID distinct from branch/run identity.
 - **Operations:** link relevant environment/build/deploy constraints and existing release-evidence homes; load the Operations contract only when needed.
 - **Active effort:** explicit user selection, current branch mapping, or a documented repository rule.
+- **Workspace:** a pointer to the workspace root when the project belongs to one, in [the pointer grammar](../../resources/protocols/context-placement.md#pointers); none for a standalone repository. A public project whose workspace is private may omit it.
 - **Product memory:** preserve the existing canonical product path and identity; new products use `docs/product/<product-slug>/product.html`. Map increments to that same product. Read [the product contract](../../resources/protocols/product-memory.md) when product work exists; do not migrate legacy docs as an incidental setup action.
 - **Design memory:** the durable design triad is root `DESIGN.md` (how) and `docs/design/prototype.html` (what), linked to `product.html` (why). Read [the design contract](../../resources/protocols/design-memory.md) when design work exists; a legacy `docs/design/system.md` stays canonical until `acs-design-context` migrates it — not an incidental setup action.
 - **Domain memory:** one root `CONTEXT.md` by default; use a context map only when distinct bounded contexts already exist.
-- **Not context:** path rules for product source, generated build output, vendored corpora, and repository interface files, each with its reason code. Derive them from the build scripts, ignore rules, and repository instructions. Recording them once makes the audit boundary a reviewed repository fact instead of a per-run judgment.
+- **Not context:** path rules for product source, generated build output, vendored corpora, repository interface files, authored agent tooling, and private material, each with its reason code. List secret files by path rule without opening them. Derive them from the build scripts, ignore rules, and repository instructions. Recording them once makes the audit boundary a reviewed repository fact instead of a per-run judgment.
 - **Retention window:** how long Working Memory may sit untouched before it is presumed abandoned; default 14 days, measured by the last commit touching it.
 - **Decision records:** preserve an existing home; otherwise `docs/adr/`, created lazily when an ADR is warranted.
 - **Changelog:** the existing changelog, which is the promotion target for retained summary lines.
@@ -62,7 +68,7 @@ Configuration is complete when a cold session can resolve both memory classes an
 
 ## 3. Confirm the configuration
 
-Present the resolved configuration in one message: a table with every value from step 2 — work root, recovery entry, tracker, change records, active effort, domain homes, not-context rules with reason codes, retention window, decision records, changelog, code index — each tagged `keep`, `create`, or `repair` with the repository evidence or user decision that resolved it. Below it, list exact files to create or update, existing content to preserve, verification commands, and any dependency installation.
+Present the resolved configuration in one message: a table with every value from step 2 — work root, recovery entry, tracker, change records, active effort, workspace, domain homes, not-context rules with reason codes, retention window, decision records, changelog, code index — each tagged `keep`, `create`, or `repair` with the repository evidence or user decision that resolved it. Below it, list exact files to create or update, existing content to preserve, verification commands, and any dependency installation.
 
 Ask one confirmation question for the whole plan, not one per value; amendments come back as named rows. This gate exists because later syncs treat these values as reviewed repository facts: the not-context rules decide what a census excludes, and the retention window is what authorizes an `EXPIRE`. Existing explicit authorization for a named value persists and is not re-requested. A skipped or declined item stays unchanged. A non-interactive run stops here, records the unconfirmed configuration as an open question, and writes nothing.
 
@@ -77,9 +83,11 @@ The plan may include:
 
 Create `CONTEXT.md`, ADRs, and product documents only when the repository already has facts that belong there. Empty placeholders add no routing value.
 
+After confirmation, generate an HTML companion view using [the setup template](references/context-setup-template.html) at `<work-root>/<effort>/context-setup-YYYY-MM-DD.html`. The view consolidates the configuration table, files to create, and verification commands into one reviewable page following [the visual report contract](../../resources/skills-src/authoring/references/visual-report.md). Include `<meta name="generated">` and `<meta name="source-revision">` tags. This is a dated report, not a living view.
+
 ## 4. Write routing and working memory
 
-Load [`references/working-memory.md`](references/working-memory.md) for the active-effort shape. Write `docs/agents/memory.md` with the resolved work root, single recovery-entry path, tracker, active-effort rule, domain-memory layout, product-doc path, not-context rules, retention window, decision-record home, changelog, and code-index status.
+Load [`references/working-memory.md`](references/working-memory.md) for the active-effort shape. Write `docs/agents/memory.md` with the resolved work root, single recovery-entry path, tracker, active-effort rule, workspace pointer, domain-memory layout, product-doc path, not-context rules, retention window, decision-record home, changelog, and code-index status.
 
 Use [`references/templates/AGENTS.template.md`](references/templates/AGENTS.template.md) only for missing routing sections. Preserve user-authored instructions. Every context pointer must name the condition that makes an agent open its target, and every target must resolve.
 
@@ -94,6 +102,7 @@ Load [`references/canonical-doc-layout.md`](references/canonical-doc-layout.md).
 - terminology and bounded-context language -> `CONTEXT.md` or `CONTEXT-MAP.md`
 - settled, durable trade-offs -> `docs/adr/NNNN-<slug>.md`, paired with one summary line in the configured changelog linked to the release reference; the ADR carries the rationale, the changelog carries the visibility
 - product intent -> the configured durable product document (new default `docs/product/<product-slug>/product.html`)
+- a fact two or more projects rely on -> its workspace home; in project mode, report it as a `RELOCATE` candidate instead of writing outside this project
 
 Use [`references/CONTEXT-FORMAT.md`](references/CONTEXT-FORMAT.md) and [`references/ADR-FORMAT.md`](references/ADR-FORMAT.md) only when that branch is earned. Preserve unique rationale and leave pointers where a fact moved.
 
@@ -120,5 +129,6 @@ Setup is complete when that sequence reaches one executable next action, all con
 - Use code, manifests, and configuration as executable evidence; maintain useful Persistent Current summaries with evidence and revisions, and keep historical rationale in Persistent Changes/ADRs.
 - Preserve user-authored sections and unrelated state.
 - Move unique rationale to its canonical home before removing a stale copy.
-- Store credentials, personal data, and large raw logs outside shared memory.
+- Store credentials, personal data, and large raw logs outside shared memory. Never open `.env` or other secret files; a `private` rule counts them unread.
+- Write only inside the root being set up; a workspace-mode run writes only to the roots its confirmed plan names.
 - Add hooks, watchers, daemons, dependencies, and runtime configuration only with explicit approval.
